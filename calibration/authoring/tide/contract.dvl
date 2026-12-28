@@ -1,0 +1,51 @@
+// Tide gauge. The live reading must sit inside the scale with the pointer centered on it.
+@dvl 2;
+@contract study-tide 1 {
+  source: DSB-9100 r1;
+  revision: r1;
+  profile: sample 1;
+  widths: 375 767 768 1280;
+  text-sizes: 16;
+  evidence: fixture-based;
+  consumer: calibration;
+}
+@matrix { viewports: 375x812 767x812 768x720 1280x720; }
+
+@binding study-tide-binding for calibration {
+  inventory: main;
+  readiness: app-ack-stable:v1 5000ms;
+}
+@attributes { hook: data-design-subject; }
+@bind {
+  shell: main;
+  page: html;
+  scale: @hook(scale);
+  reading: @hook(reading);
+  pointer: @hook(pointer);
+  legend: @hook(legend);
+}
+@scene ready { navigate: tide; confirm: shell count 1; }
+
+// C1 [browser] The reading displays “1.8 m” and the legend displays “Above chart datum”.
+@cite C1 {
+  @state ready {
+    reading { text: "1.8 m"; }
+    legend { text: "Above chart datum"; }
+  }
+}
+
+// C2 [measure] Reading and pointer must each be fully contained by the scale. Pointer is to the right of reading. Their vertical centers agree within 0.5px.
+@cite C2 {
+  @state ready {
+    reading { inside: scale; }
+    pointer { inside: scale; right-of: reading; center-y: reading ± 0.5px; }
+  }
+}
+
+// C3 [measure] The pointer is 12px square. The legend starts 12px below the scale, with left and right edges aligned to the scale within 0.5px.
+@cite C3 {
+  @state ready {
+    pointer { width: 12px; height: 12px; }
+    legend { gap-above: 12px from scale; align-left: scale ± 0.5px; align-right: scale ± 0.5px; }
+  }
+}

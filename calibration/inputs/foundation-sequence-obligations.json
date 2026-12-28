@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "Caliper sample / foundation-sequence-obligations.json",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9200:C19",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Keep each row at the same vertical position and height when advancing.",
+      "applicability": {
+        "surface": "sequence",
+        "state": "default",
+        "viewport": "both",
+        "consumer": "sample-example"
+      },
+      "verifier_kinds": [
+        "measure",
+        "perceptual"
+      ]
+    }
+  ]
+}

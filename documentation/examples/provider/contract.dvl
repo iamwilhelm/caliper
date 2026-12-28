@@ -1,0 +1,30 @@
+@dvl 2;
+
+@contract provider 1 {
+  source: DIALOG r1;
+  profile: sample 1;
+  consumer: example;
+}
+
+@import "./design.dvl";
+
+@matrix {
+  enter: provider-menu;
+  transition-only: custom-form;
+  viewports: 1280x720;
+}
+
+@binding provider {
+  inventory: main;
+  readiness: fonts-raf2-stable:v1 5000ms;
+}
+
+@bind {
+  add-button: #add;
+  cancel-button: #cancel;
+  custom-option: #custom;
+  form: #form;
+}
+@scene provider-menu { navigate: provider; confirm: custom-option count 1; }
+@scene custom-form { confirm: form attribute data-choice "custom"; }
+@action choose-custom { click: custom-option; to: custom-form; }

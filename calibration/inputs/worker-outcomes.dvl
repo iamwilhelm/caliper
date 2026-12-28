@@ -1,0 +1,119 @@
+@dvl 2;
+
+@contract worker-outcomes 1 {
+  source: DSB-9200 sample-v1;
+  profile: sample 1;
+  consumer: worker-outcomes;
+  revision: worker-v1;
+}
+
+@state healthy {
+  where: mobile;
+  @rule t5-rendered-face WORKER:T5 [presence] { @range rendered-face { count: 1; } }
+  @rule t5-error-face-absent WORKER:T5 [presence] { @range absent error-face { count: <= 0; } }
+  @rule t5-nodes-3 WORKER:T5 [presence] { @range 3 nodes { count: 3; } }
+  @rule t5-edges-6 WORKER:T5 [presence] { @range 6 edges { count: 6; } }
+  @rule t5-node-browser WORKER:T5 [presence] { @range node-browser { count: 1; } }
+  @rule t5-node-backend WORKER:T5 [presence] { @range node-backend { count: 1; } }
+  @rule t5-node-sync WORKER:T5 [presence] { @range node-sync { count: 1; } }
+  @rule t5-edge-browser-backend WORKER:T5 [presence] { @range edge-browser-backend { count: 1; } }
+  @rule t5-edge-backend-browser WORKER:T5 [presence] { @range edge-backend-browser { count: 1; } }
+  @rule t5-edge-browser-backend-2 WORKER:T5 [presence] { @range edge-browser-backend-2 { count: 1; } }
+  @rule t5-edge-backend-browser-2 WORKER:T5 [presence] { @range edge-backend-browser-2 { count: 1; } }
+  @rule t5-edge-browser-sync WORKER:T5 [presence] { @range edge-browser-sync { count: 1; } }
+  @rule t5-edge-sync-backend WORKER:T5 [presence] { @range edge-sync-backend { count: 1; } }
+  @rule t5-node-browser-label WORKER:T5 [css-visible] { @text node-browser-label { text: "Browser"; normalize-whitespace: true; } }
+  @rule t5-node-backend-label WORKER:T5 [css-visible] { @text node-backend-label { text: "Backend"; normalize-whitespace: true; } }
+  @rule t5-node-sync-label WORKER:T5 [css-visible] { @text node-sync-label { text: "Sync service"; normalize-whitespace: true; } }
+  @rule t5-edge-browser-backend-connects WORKER:T5 { edge-browser-backend { connects: node-browser, node-backend ± 4px; } }
+  @rule t5-edge-backend-browser-connects WORKER:T5 { edge-backend-browser { connects: node-backend, node-browser ± 4px; } }
+  @rule t5-edge-browser-backend-2-connects WORKER:T5 { edge-browser-backend-2 { connects: node-browser, node-backend ± 4px; } }
+  @rule t5-edge-backend-browser-2-connects WORKER:T5 { edge-backend-browser-2 { connects: node-backend, node-browser ± 4px; } }
+  @rule t5-edge-browser-sync-connects WORKER:T5 { edge-browser-sync { connects: node-browser, node-sync ± 4px; } }
+  @rule t5-edge-sync-backend-connects WORKER:T5 { edge-sync-backend { connects: node-sync, node-backend ± 4px; } }
+}
+
+@state induced-layout-rejection {
+  where: mobile;
+  @rule induced-layout-rejection-error-face WORKER:T6 [presence] { @range error-face { count: 1; } }
+  @rule induced-layout-rejection-rendered-face-absent WORKER:T6 [presence] { @range absent rendered-face { count: <= 0; } }
+  @rule induced-layout-rejection-error-p WORKER:T6 [css-visible] { @text error-p { text: "induced layout rejection"; normalize-whitespace: true; } }
+  @rule induced-layout-rejection-error-pre WORKER:T6 [css-visible] { @text error-pre { text: "direction: right\nbrowser -> backend: search\nbackend -> browser: \"matching items\"\nbrowser -> backend: selection\nbackend -> browser: \"updated basket\"\nbrowser -> sync: changes\nsync -> backend: refresh"; normalize-whitespace: true; } }
+}
+
+@state induced-layout-timeout {
+  where: mobile;
+  @rule induced-layout-timeout-error-face WORKER:S7 [presence] { @range error-face { count: 1; } }
+  @rule induced-layout-timeout-rendered-face-absent WORKER:S7 [presence] { @range absent rendered-face { count: <= 0; } }
+  @rule induced-layout-timeout-error-p WORKER:S7 [css-visible] { @text error-p { text: "layout timeout"; normalize-whitespace: true; } }
+  @rule induced-layout-timeout-error-pre WORKER:S7 [css-visible] { @text error-pre { text: "direction: right\nbrowser -> backend: search\nbackend -> browser: \"matching items\"\nbrowser -> backend: selection\nbackend -> browser: \"updated basket\"\nbrowser -> sync: changes\nsync -> backend: refresh"; normalize-whitespace: true; } }
+}
+
+@state invalid-source {
+  where: mobile;
+  capability: presence;
+  @rule ac7-diagram-face-absent WORKER:AC7 { @range absent diagram-face { count: <= 0; } }
+  @rule ac7-error-face-absent WORKER:AC7 { @range absent error-face { count: <= 0; } }
+  @rule ac7-lint-marker WORKER:AC7 { @range every lint-marker { count: >= 1; } }
+  @rule ac7-editor WORKER:AC7 { @range editor { count: 1; } }
+}
+
+@binding worker-outcomes-binding {
+  inventory: section[data-component-block-id="component-fixture-0"];
+  readiness: fonts-raf2-stable:v1 8000ms;
+}
+
+@attributes {
+  id: data-id;
+}
+
+@asset layout-worker { url: "**/layout-worker.js"; }
+
+@trigger reject {
+  fault: layout-rejection;
+  mechanism: route-fulfill-stub;
+  url: "**/layout-worker.js";
+  message: "induced layout rejection";
+}
+
+@trigger stall { fault: layout-timeout; mechanism: route-abort; url: "**/layout-worker.js"; }
+
+@bind {
+  block-host: section[data-component-block-id="component-fixture-0"];
+  rendered-face: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"];
+  error-face: section[data-component-block-id="component-fixture-0"] div[data-diagram-face="error"];
+  error-pre: section[data-component-block-id="component-fixture-0"] div[data-diagram-face="error"] > pre;
+  error-p: section[data-component-block-id="component-fixture-0"] div[data-diagram-face="error"] > p;
+  exactly 3 nodes: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g[data-id] > rect;
+  exactly 6 edges: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g[data-id] > path;
+  node-browser: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g@id(browser) > rect;
+  node-backend: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g@id(backend) > rect;
+  node-sync: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g@id(sync) > rect;
+  node-browser-label: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g@id(browser) > text;
+  node-backend-label: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g@id(backend) > text;
+  node-sync-label: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g@id(sync) > text;
+  edge-browser-backend: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g[data-id="browser -> backend"] > path;
+  edge-backend-browser: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g[data-id="backend -> browser"] > path;
+  edge-browser-backend-2: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g[data-id="browser -> backend#2"] > path;
+  edge-backend-browser-2: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g[data-id="backend -> browser#2"] > path;
+  edge-browser-sync: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g[data-id="browser -> sync"] > path;
+  edge-sync-backend: section[data-component-block-id="component-fixture-0"] figure[data-diagram-face="rendered"] svg > g[data-id="sync -> backend"] > path;
+  every diagram-face: [data-diagram-face];
+  every lint-marker: .cm-content .cm-lintRange-error;
+  editor: .cm-content;
+}
+@scene healthy {
+  navigate: worker-outcomes-faithful;
+  confirm: block-host attribute data-diagram-face "rendered";
+}
+@scene induced-layout-rejection {
+  navigate: worker-outcomes-faithful;
+  fault: reject;
+  confirm: block-host attribute data-diagram-face "error";
+}
+@scene induced-layout-timeout {
+  navigate: worker-outcomes-faithful;
+  fault: stall;
+  confirm: block-host attribute data-diagram-face "error";
+}
+@scene invalid-source { navigate: worker-outcomes-invalid-source; confirm: lint-marker count 1; }

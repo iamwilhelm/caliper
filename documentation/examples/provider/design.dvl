@@ -1,0 +1,24 @@
+@subjects add-button, cancel-button;
+
+@desktop {
+  @cite C33 {
+    @from provider-menu after choose-custom {
+      add-button, cancel-button {
+        x: unchanged ± 0.5px;
+        y: unchanged ± 0.5px;
+      }
+    }
+  }
+
+  @cite C34 {
+    @state provider-menu {
+      add-button {
+        font-family: "Arial";
+        border-style: solid;
+        border-radius: 4px;
+        pointer-events: auto;
+        background-image: none;
+      }
+    }
+  }
+}

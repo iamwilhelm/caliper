@@ -1,0 +1,27 @@
+@dvl 2;
+
+@attributes {
+  part: data-subject;
+}
+
+@bind {
+  control: button@part(control);
+  body: body;
+  sequence: @part(sequence);
+  lane-browser: @part(lane-browser);
+  lifeline-browser: @part(lifeline-browser);
+  lane-backend: @part(lane-backend);
+  lifeline-backend: @part(lifeline-backend);
+  lane-sync: @part(lane-sync);
+  lifeline-sync: @part(lifeline-sync);
+  arrow-a0: @part(arrow-a0);
+  arrow-a0-start: @part(arrow-a0-start);
+  arrow-a0-end: @part(arrow-a0-end);
+  arrow-a1: @part(arrow-a1);
+  arrow-a1-start: @part(arrow-a1-start);
+  arrow-a1-end: @part(arrow-a1-end);
+  sequence-row-0: @part(sequence-row-0);
+  sequence-row-1: @part(sequence-row-1);
+  sequence-row-2: @part(sequence-row-2);
+  sequence-row-3: @part(sequence-row-3);
+}

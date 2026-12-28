@@ -1,0 +1,22 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "caliper-intent-v1:dc583cffbc27bb6f6d92b27da5849f3e6410453d5ee226758d9cb937a925aa25",
+  "obligations": [
+    {
+      "source_obligation_id": "intent:C1",
+      "source_revision": "dc583cffbc27bb6f6d92b27da5849f3e6410453d5ee226758d9cb937a925aa25",
+      "complete_meaning": "Keep the panel content within its height without vertical overflow.",
+      "reading": "Keep the panel content within its height without vertical overflow.",
+      "applicability": {
+        "surface": "local",
+        "state": "ready",
+        "viewport": "desktop",
+        "consumer": "local"
+      },
+      "verifier_kinds": [
+        "measure"
+      ],
+      "metadata_origin": "request sha256:e87a1d8893667077b03ff9c12ed5983abeafddffc6d73f3a12cff4a0c2439c2e"
+    }
+  ]
+}

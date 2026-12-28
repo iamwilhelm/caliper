@@ -1,0 +1,143 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "Caliper sample / worker-outcomes-obligations.json",
+  "obligations": [
+    {
+      "source_obligation_id": "WORKER:T5",
+      "source_revision": "worker-v1",
+      "complete_meaning": "Render the connected diagram using the layout worker.",
+      "applicability": {
+        "surface": "diagram-block",
+        "state": "healthy",
+        "viewport": "mobile",
+        "consumer": "worker-outcomes"
+      },
+      "verifier_kinds": [
+        "measure"
+      ],
+      "metadata_origin": "sample outcomes specified before the run",
+      "outcome": {
+        "outcome_class": "healthy",
+        "expected_outcome": {
+          "state": "healthy",
+          "faces": {
+            "rendered": "rendered-face",
+            "error": "error-face",
+            "diagnostic": "error-p"
+          }
+        },
+        "closing_asset": {
+          "asset_id": "layout-worker",
+          "expected_sha256": "2ac2005d25f391f76d986662a59777e2ae1f1a5a33012b135f5939c535b1e11e"
+        },
+        "supporting_evidence": [
+          {
+            "family": "injected-result",
+            "ref": "supporting:injected-result"
+          },
+          {
+            "family": "fake-worker",
+            "ref": "supporting:fake-worker"
+          },
+          {
+            "family": "source-compile",
+            "ref": "supporting:source-compile"
+          },
+          {
+            "family": "build-completion",
+            "ref": "supporting:build-completion"
+          },
+          {
+            "family": "asset-url-assertion",
+            "ref": "supporting:asset-url-assertion"
+          }
+        ]
+      }
+    },
+    {
+      "source_obligation_id": "WORKER:T6",
+      "source_revision": "worker-v1",
+      "complete_meaning": "Show the error state when the worker rejects a layout.",
+      "applicability": {
+        "surface": "diagram-block",
+        "state": "induced-layout-rejection",
+        "viewport": "mobile",
+        "consumer": "worker-outcomes"
+      },
+      "verifier_kinds": [
+        "measure"
+      ],
+      "metadata_origin": "sample outcomes specified before the run",
+      "outcome": {
+        "outcome_class": "induced-fault",
+        "expected_outcome": {
+          "state": "induced-layout-rejection",
+          "faces": {
+            "rendered": "rendered-face",
+            "error": "error-face",
+            "diagnostic": "error-p"
+          }
+        },
+        "fault_trigger_ref": "reject",
+        "healthy_control_ref": "WORKER:T5"
+      }
+    },
+    {
+      "source_obligation_id": "WORKER:S7",
+      "source_revision": "worker-v1",
+      "complete_meaning": "Show the error state when the worker times out.",
+      "applicability": {
+        "surface": "diagram-block",
+        "state": "induced-layout-timeout",
+        "viewport": "mobile",
+        "consumer": "worker-outcomes"
+      },
+      "verifier_kinds": [
+        "measure"
+      ],
+      "metadata_origin": "sample outcomes specified before the run",
+      "outcome": {
+        "outcome_class": "induced-fault",
+        "expected_outcome": {
+          "state": "induced-layout-timeout",
+          "faces": {
+            "rendered": "rendered-face",
+            "error": "error-face",
+            "diagnostic": "error-p"
+          }
+        },
+        "fault_trigger_ref": "stall",
+        "healthy_control_ref": "WORKER:T5"
+      }
+    },
+    {
+      "source_obligation_id": "WORKER:AC7",
+      "source_revision": "worker-v1",
+      "complete_meaning": "Reject invalid input before drawing a diagram.",
+      "applicability": {
+        "surface": "diagram-block",
+        "state": "invalid-source",
+        "viewport": "mobile",
+        "consumer": "worker-outcomes"
+      },
+      "verifier_kinds": [
+        "measure"
+      ],
+      "metadata_origin": "sample outcomes specified before the run",
+      "outcome": {
+        "outcome_class": "invalid-input",
+        "expected_outcome": {
+          "state": "invalid-source",
+          "absent": [
+            "diagram-face",
+            "error-face"
+          ]
+        },
+        "invalid_fixture_ref": {
+          "fixture_id": "worker-outcomes-invalid-source",
+          "fixture_hash": "059081a4693a0ad4c6a95317ab1f0cdefa63ebc7cfa73c8b9c7743665a455b7b"
+        }
+      }
+    }
+  ]
+}

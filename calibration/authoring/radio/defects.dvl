@@ -1,0 +1,56 @@
+@dvl 2;
+@defects for study-radio;
+@defect wrong-channel for C1@r1 in ready {
+  builds: "wrong-channel";
+  script: """document.querySelectorAll('[data-design-subject="station"]')[0].textContent='Harbour FM'""";
+}
+
+@defect wrong-mode for C1@r1 in ready {
+  builds: "wrong-mode";
+  script: """document.querySelectorAll('[data-design-subject="toggle"]')[0].textContent='Resume'""";
+}
+
+@defect short-play for C2@r1 in ready {
+  builds: "short-play";
+  script: """document.querySelectorAll('[data-design-subject="toggle"]')[0].style.height='43px'""";
+}
+
+@defect short-volume for C2@r1 in ready {
+  builds: "short-volume";
+  script: """document.querySelectorAll('[data-design-subject="volume"]')[0].style.height='43px'""";
+}
+
+@defect crowded for C2@r1 in ready {
+  builds: "crowded";
+  script: """document.querySelectorAll('[data-design-subject="toggle"]')[0].style.marginRight='7px'""";
+}
+
+@defect play-x for C3@r1 in playing {
+  builds: "play-x";
+  script: """document.querySelectorAll('[data-design-subject="toggle"]')[0].style.transform='translateX(1px)'""";
+}
+
+@defect play-y for C3@r1 in playing {
+  builds: "play-y";
+  script: """document.querySelectorAll('[data-design-subject="toggle"]')[0].style.transform='translateY(-1px)'""";
+}
+
+@defect vol-x for C3@r1 in playing {
+  builds: "vol-x";
+  script: """document.querySelectorAll('[data-design-subject="volume"]')[0].style.transform='translateX(1px)'""";
+}
+
+@defect vol-y for C3@r1 in playing {
+  builds: "vol-y";
+  script: """document.querySelectorAll('[data-design-subject="volume"]')[0].style.transform='translateY(1px)'""";
+}
+
+@defect play-grow for C3@r1 in playing {
+  builds: "play-grow";
+  script: """document.querySelectorAll('[data-design-subject="toggle"]')[0].style.width='98px';document.querySelectorAll('[data-design-subject="toggle"]')[0].style.marginRight='6px'""";
+}
+
+@defect vol-grow for C3@r1 in playing {
+  builds: "vol-grow";
+  script: """document.querySelectorAll('[data-design-subject="volume"]')[0].style.width='98px'""";
+}

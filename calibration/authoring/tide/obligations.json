@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "contract.dvl",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9100:C1",
+      "source_revision": "r1",
+      "complete_meaning": "C1 [browser] The reading displays “1.8 m” and the legend displays “Above chart datum”.",
+      "verifier_kinds": [
+        "browser"
+      ],
+      "applicability": {
+        "surface": "tide",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C1 [browser] The reading displays “1.8 m” and the legend displays “Above chart datum”."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C2",
+      "source_revision": "r1",
+      "complete_meaning": "C2 [measure] Reading and pointer must each be fully contained by the scale. Pointer is to the right of reading. Their vertical centers agree within 0.5px.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "tide",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C2 [measure] Reading and pointer must each be fully contained by the scale. Pointer is to the right of reading. Their vertical centers agree within 0.5px."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C3",
+      "source_revision": "r1",
+      "complete_meaning": "C3 [measure] The pointer is 12px square. The legend starts 12px below the scale, with left and right edges aligned to the scale within 0.5px.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "tide",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C3 [measure] The pointer is 12px square. The legend starts 12px below the scale, with left and right edges aligned to the scale within 0.5px."
+    }
+  ]
+}

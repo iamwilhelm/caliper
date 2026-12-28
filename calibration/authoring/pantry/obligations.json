@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "contract.dvl",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9100:C1",
+      "source_revision": "r1",
+      "complete_meaning": "C1 [measure] The basket is no taller than 144px. Its vertical overflow policy allows scrolling (auto or scroll) and its horizontal scroll excess is zero.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "pantry",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C1 [measure] The basket is no taller than 144px. Its vertical overflow policy allows scrolling (auto or scroll) and its horizontal scroll excess is zero."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C2",
+      "source_revision": "r1",
+      "complete_meaning": "C2 [measure] There are exactly four products and exactly four increase controls. Each product row is at least 56px tall.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "pantry",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C2 [measure] There are exactly four products and exactly four increase controls. Each product row is at least 56px tall."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C3",
+      "source_revision": "r1",
+      "complete_meaning": "C3 [measure] All increase controls are at least 44px in both dimensions and have text of at least 16px.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "pantry",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C3 [measure] All increase controls are at least 44px in both dimensions and have text of at least 16px."
+    }
+  ]
+}

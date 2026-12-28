@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "contract.dvl",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9100:C1",
+      "source_revision": "r1",
+      "complete_meaning": "C1 [browser] The receipt contains code, locker, expiry in that DOM content order. Their exact displayed texts are “F7K9”, “Locker 42”, “Until noon”.",
+      "verifier_kinds": [
+        "browser"
+      ],
+      "applicability": {
+        "surface": "parcel",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C1 [browser] The receipt contains code, locker, expiry in that DOM content order. Their exact displayed texts are “F7K9”, “Locker 42”, “Until noon”."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C2",
+      "source_revision": "r1",
+      "complete_meaning": "C2 [measure] Visually, locker starts 12px below code and expiry starts 12px below locker. Both labels share the code’s left edge to within 0.5px.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "parcel",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C2 [measure] Visually, locker starts 12px below code and expiry starts 12px below locker. Both labels share the code’s left edge to within 0.5px."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C3",
+      "source_revision": "r1",
+      "complete_meaning": "C3 [measure] No warning node is mounted, including hidden nodes. There must be no horizontal page overflow.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "parcel",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C3 [measure] No warning node is mounted, including hidden nodes. There must be no horizontal page overflow."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+@dvl 2;
+@import "./map-checks.dvl";
+
+@binding calibration-map-4x4-binding {
+  inventory: main;
+  readiness: fonts-raf2-stable:v1 5000ms;
+}
+
+@import "./map-subjects.dvl";
+
+@scene default { confirm: map count 1; }
+@scene advanced { confirm: body attribute class "advanced"; }
+@action advance { click: control; to: advanced; }

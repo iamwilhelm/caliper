@@ -1,0 +1,56 @@
+@dvl 2;
+@defects for study-parcel;
+@defect dom-only for C1@r1 in ready {
+  builds: "dom-only";
+  script: """document.querySelectorAll('[data-design-subject="receipt"]')[0].prepend(document.querySelectorAll('[data-design-subject="locker"]')[0]);document.querySelectorAll('[data-design-subject="code"]')[0].style.order='-1'""";
+}
+
+@defect spaced for C1@r1 in ready {
+  builds: "spaced";
+  script: """document.querySelectorAll('[data-design-subject="code"]')[0].textContent='F7 K9'""";
+}
+
+@defect wrong-unit for C1@r1 in ready {
+  builds: "wrong-unit";
+  script: """document.querySelectorAll('[data-design-subject="locker"]')[0].textContent='Locker 24'""";
+}
+
+@defect late-expiry for C1@r1 in ready {
+  builds: "late-expiry";
+  script: """document.querySelectorAll('[data-design-subject="expiry"]')[0].textContent='Until midnight'""";
+}
+
+@defect visual-only for C2@r1 in ready {
+  builds: "visual-only";
+  script: """document.querySelectorAll('[data-design-subject="expiry"]')[0].style.order='-1'""";
+}
+
+@defect tight-first for C2@r1 in ready {
+  builds: "tight-first";
+  script: """document.querySelectorAll('[data-design-subject="locker"]')[0].style.marginTop='-1px'""";
+}
+
+@defect loose-second for C2@r1 in ready {
+  builds: "loose-second";
+  script: """document.querySelectorAll('[data-design-subject="expiry"]')[0].style.marginTop='1px'""";
+}
+
+@defect offset-unit for C2@r1 in ready {
+  builds: "offset-unit";
+  script: """document.querySelectorAll('[data-design-subject="locker"]')[0].style.marginLeft='2px'""";
+}
+
+@defect offset-expiry for C2@r1 in ready {
+  builds: "offset-expiry";
+  script: """document.querySelectorAll('[data-design-subject="expiry"]')[0].style.marginLeft='1px'""";
+}
+
+@defect stale for C3@r1 in ready {
+  builds: "stale";
+  script: """document.querySelectorAll('[data-design-subject="receipt"]')[0].insertAdjacentHTML('beforeend','<aside data-design-subject=warning hidden>Expired</aside>')""";
+}
+
+@defect overfull for C3@r1 in ready {
+  builds: "overfull";
+  script: """document.body.style.width='120vw'""";
+}

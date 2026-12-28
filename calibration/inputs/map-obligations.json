@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "Caliper sample / map-obligations.json",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9200:C10",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Size the controls consistently along each grid axis.",
+      "applicability": {
+        "surface": "outcome-grid-controls",
+        "state": "default",
+        "viewport": "both",
+        "consumer": "calibration"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C15",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Align each cell with its row and column. Each group heading spans its own pair of columns.",
+      "applicability": {
+        "surface": "outcome-grid",
+        "state": "default",
+        "viewport": "both",
+        "consumer": "calibration"
+      },
+      "verifier_kinds": [
+        "measure",
+        "perceptual"
+      ]
+    }
+  ]
+}

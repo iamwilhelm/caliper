@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset=utf-8>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#182839;font:16px/24px Arial}
+main{margin:24px auto;width:min(660px,90vw)}
+button{font:inherit}p{color:#21232a;font-size:16px}
+button{height:50px;border:2px solid #426485;background:transparent;margin-right:8px}
+</style>
+<main>
+<p data-design-subject="instruction">Choose once per round.</p>
+<section data-design-subject="options">
+<button data-design-subject="vote">Vote</button><button data-design-subject="pass">Abstain</button>
+</section>
+</main>
+<script>let g;window.__caliperReady=Object.assign(async({generation})=>g=generation,{isCurrent:x=>g===x})</script>

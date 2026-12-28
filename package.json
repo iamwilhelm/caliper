@@ -1,0 +1,62 @@
+{
+  "name": "caliper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic design-contract verification: pure evaluator + Playwright collector",
+  "type": "module",
+  "files": [
+    "src/**/*.ts",
+    "fixtures/*.ts",
+    "workflow/*.ts",
+    "!**/*.test.ts",
+    "!src/test-tmpdir.ts",
+    "!src/cli/test-cli.ts",
+    "!src/browser/interaction-test-support.ts",
+    "!src/browser/test-deadlines.ts",
+    "!src/core/packet/packet-fixtures.ts",
+    "calibration/authoring/**/*.dvl",
+    "calibration/authoring/**/*.html",
+    "calibration/authoring/**/*.json",
+    "calibration/authoring/README.md",
+    "calibration/inputs/*.dvl",
+    "calibration/inputs/*.json",
+    "calibration/profile/*.json",
+    "calibration/fixture-hashes-v1.json",
+    "documentation/*.md",
+    "documentation/LLM.txt",
+    "documentation/examples/provider/*.dvl",
+    "documentation/examples/provider/obligations.json",
+    "skills/caliper/SKILL.md",
+    "example/contract.dvl",
+    "example/requirements.json"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./cli": "./src/cli/main.ts",
+    "./calibration/*": "./calibration/*",
+    "./fixtures": "./fixtures/index.ts",
+    "./fixtures/*": "./fixtures/*",
+    "./browser": "./src/browser/index.ts",
+    "./workflow/*": "./workflow/*.ts"
+  },
+  "bin": {
+    "caliper": "./src/cli/main.ts"
+  },
+  "scripts": {
+    "pack:beta": "bun pm pack",
+    "test": "bun test --timeout 30000",
+    "typecheck": "bun x tsc --noEmit",
+    "lint": "bun x eslint .",
+    "lint:knip": "bun x knip --no-config-hints",
+    "browser:install": "bun x playwright install chromium"
+  },
+  "dependencies": {
+    "effect": "3.15.5",
+    "playwright": "1.58.2"
+  },
+  "devDependencies": {
+    "@types/bun": "1.2.21",
+    "typescript": "5.9.2"
+  }
+}

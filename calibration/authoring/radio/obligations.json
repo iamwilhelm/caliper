@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "contract.dvl",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9100:C1",
+      "source_revision": "r1",
+      "complete_meaning": "C1 [browser] Before playback the station displays “Harbor FM” and the play control displays “Play”.",
+      "verifier_kinds": [
+        "browser"
+      ],
+      "applicability": {
+        "surface": "radio",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C1 [browser] Before playback the station displays “Harbor FM” and the play control displays “Play”."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C2",
+      "source_revision": "r1",
+      "complete_meaning": "C2 [measure] Initially both controls are at least 44px tall and the gap from the play button’s right edge to the volume button’s left is exactly 8px.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "radio",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C2 [measure] Initially both controls are at least 44px tall and the gap from the play button’s right edge to the volume button’s left is exactly 8px."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C3",
+      "source_revision": "r1",
+      "complete_meaning": "C3 [measure] Across the start action both buttons keep their x and y positions and widths, independently to within 0.5px.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "radio",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C3 [measure] Across the start action both buttons keep their x and y positions and widths, independently to within 0.5px."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset=utf-8>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#182839;font:16px/24px Arial}
+main{margin:24px auto;width:min(660px,90vw)}
+button{font:inherit}
+button{width:96px;height:48px;margin-right:8px}header{margin-bottom:16px}
+</style>
+<main>
+<header data-design-subject="station">Harbor FM</header>
+<button data-design-subject="toggle" onclick="this.textContent='Pause';this.parentElement.dataset.mode='on'">Play</button><button data-design-subject="volume">Volume</button>
+</main>
+<script>let g;window.__caliperReady=Object.assign(async({generation})=>g=generation,{isCurrent:x=>g===x})</script>

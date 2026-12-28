@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "contract.dvl",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9100:C1",
+      "source_revision": "r1",
+      "complete_meaning": "C1 [browser] Instructions display “Choose once per round.”. The options group has exactly two accessible buttons, in order, named “Vote” then “Abstain”.",
+      "verifier_kinds": [
+        "browser"
+      ],
+      "applicability": {
+        "surface": "ballot",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C1 [browser] Instructions display “Choose once per round.”. The options group has exactly two accessible buttons, in order, named “Vote” then “Abstain”."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C2",
+      "source_revision": "r1",
+      "complete_meaning": "C2 [measure] Instruction text is at least 16px with contrast of at least 4.5 against the background.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "ballot",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C2 [measure] Instruction text is at least 16px with contrast of at least 4.5 against the background."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C3",
+      "source_revision": "r1",
+      "complete_meaning": "C3 [measure] Both buttons have transparent backgrounds and 2px borders on all sides in #426485.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "ballot",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C3 [measure] Both buttons have transparent backgrounds and 2px borders on all sides in #426485."
+    }
+  ]
+}

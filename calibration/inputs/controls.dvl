@@ -1,0 +1,44 @@
+@dvl 2;
+
+@contract calibration-controls 1 {
+  source: DSB-9200 sample-v1;
+  profile: sample 1;
+  evidence: fixture-based;
+  consumer: calibration;
+}
+
+@state default {
+  where: mobile;
+  @rule control-height-min C11 { control { height: >= $touch-target-min-mobile; } }
+  @rule control-width-min C11 { control { width: >= $touch-target-min-mobile; } }
+  @rule control-type-role C5 { @appearance control { matches: $control-mono; } }
+  @rule answer-region-text C18 { answer { text: "The browser holds the token."; } }
+}
+
+@from default after advance {
+  fixture: stable;
+  @rule rows-stable-across-advance C19 [mobile measure] { @geometry sequence-row-0, sequence-row-1, sequence-row-2, sequence-row-3 { unchanged: y, height; } }
+}
+
+@state default {
+  @rule page-no-horizontal-overflow C25 [mobile] { page { overflow-x: <= 0px; } }
+}
+
+@binding calibration-controls-binding for calibration {
+  inventory: main;
+  readiness: fonts-raf2-stable:v1 5000ms;
+}
+
+@bind {
+  control: button[data-subject="control"];
+  answer: [data-subject="answer"];
+  body: body;
+  page: html;
+  sequence-row-0: [data-subject="sequence-row-0"];
+  sequence-row-1: [data-subject="sequence-row-1"];
+  sequence-row-2: [data-subject="sequence-row-2"];
+  sequence-row-3: [data-subject="sequence-row-3"];
+}
+@scene default { navigate: faithful; confirm: control count 1; }
+@scene advanced { confirm: body attribute class "advanced"; }
+@action advance { click: control; to: advanced; }

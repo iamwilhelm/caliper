@@ -1,0 +1,54 @@
+// Audience ballot. Make the voting options predictable to screen reader users and keep the instructions legible.
+@dvl 2;
+@contract study-ballot 1 {
+  source: DSB-9100 r1;
+  revision: r1;
+  profile: sample 1;
+  widths: 375 767 768 1280;
+  text-sizes: 16;
+  evidence: fixture-based;
+  consumer: calibration;
+}
+@matrix { viewports: 375x812 767x812 768x720 1280x720; }
+
+@binding study-ballot-binding for calibration {
+  inventory: main;
+  readiness: app-ack-stable:v1 5000ms;
+}
+@attributes { hook: data-design-subject; }
+@bind {
+  shell: main;
+  page: html;
+  options: @hook(options);
+  instruction: @hook(instruction);
+  vote: @hook(vote);
+  pass: @hook(pass);
+}
+@scene ready { navigate: ballot; confirm: shell count 1; }
+
+// C1 [browser] Instructions display “Choose once per round.”. The options group has exactly two accessible buttons, in order, named “Vote” then “Abstain”.
+@cite C1 {
+  @state ready {
+    instruction { text: "Choose once per round."; }
+    options {
+      @accessibility {
+        button: exact "Vote";
+        button: exact "Abstain";
+      }
+    }
+  }
+}
+
+// C2 [measure] Instruction text is at least 16px with contrast of at least 4.5 against the background.
+@cite C2 {
+  @state ready {
+    instruction { font-size: >= 16px; contrast: >= 4.5; }
+  }
+}
+
+// C3 [measure] Both buttons have transparent backgrounds and 2px borders on all sides in #426485.
+@cite C3 {
+  @state ready {
+    vote, pass { background: transparent; border-width: 2px; border-color: #426485; }
+  }
+}

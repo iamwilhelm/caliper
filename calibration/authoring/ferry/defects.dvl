@@ -1,0 +1,61 @@
+@dvl 2;
+@defects for study-ferry;
+@defect late for C1@r1 in ready {
+  builds: "late";
+  script: """document.querySelectorAll('[data-design-subject="sailing"]')[0].textContent='08:16'""";
+}
+
+@defect wrong-pier for C1@r1 in ready {
+  builds: "wrong-pier";
+  script: """document.querySelectorAll('[data-design-subject="pier"]')[0].textContent='South pier'""";
+}
+
+@defect extra-time for C1@r1 in ready {
+  builds: "extra-time";
+  script: """document.querySelectorAll('[data-design-subject="ticket"]')[0].append(document.querySelectorAll('[data-design-subject="sailing"]')[0].cloneNode(true))""";
+}
+
+@defect extra-pier for C1@r1 in ready {
+  builds: "extra-pier";
+  script: """document.querySelectorAll('[data-design-subject="ticket"]')[0].append(document.querySelectorAll('[data-design-subject="pier"]')[0].cloneNode(true))""";
+}
+
+@defect phone-gap for C2@r1 in ready {
+  builds: "phone-gap";
+  css: """@media(max-width:767px){section{gap:9px!important}}""";
+}
+
+@defect phone-indent for C2@r1 in ready {
+  builds: "phone-indent";
+  css: """@media(max-width:767px){span{margin-left:2px!important}}""";
+}
+
+@defect wide-gap for C2@r1 in ready {
+  builds: "wide-gap";
+  css: """@media(min-width:768px){section{gap:14px!important}}""";
+}
+
+@defect wide-offset for C2@r1 in ready {
+  builds: "wide-offset";
+  css: """@media(min-width:768px){span{transform:translateY(2px)!important}}""";
+}
+
+@defect barcode-gap for C3@r1 in ready {
+  builds: "barcode-gap";
+  script: """document.querySelectorAll('[data-design-subject="barcode"]')[0].style.marginTop='19px'""";
+}
+
+@defect shallow for C3@r1 in ready {
+  builds: "shallow";
+  script: """document.querySelectorAll('[data-design-subject="barcode"]')[0].style.height='47px'""";
+}
+
+@defect indent for C3@r1 in ready {
+  builds: "indent";
+  script: """document.querySelectorAll('[data-design-subject="barcode"]')[0].style.marginLeft='3px'""";
+}
+
+@defect inset for C3@r1 in ready {
+  builds: "inset";
+  script: """document.querySelectorAll('[data-design-subject="barcode"]')[0].style.marginRight='2px'""";
+}

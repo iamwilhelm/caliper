@@ -1,0 +1,56 @@
+@dvl 2;
+@defects for study-tide;
+@defect lost-unit for C1@r1 in ready {
+  builds: "lost-unit";
+  script: """document.querySelectorAll('[data-design-subject="reading"]')[0].textContent='1.8'""";
+}
+
+@defect wrong-datum for C1@r1 in ready {
+  builds: "wrong-datum";
+  script: """document.querySelectorAll('[data-design-subject="legend"]')[0].textContent='Above sea level'""";
+}
+
+@defect escapes-left for C2@r1 in ready {
+  builds: "escapes-left";
+  script: """document.querySelectorAll('[data-design-subject="reading"]')[0].style.transform='translateX(-25px)'""";
+}
+
+@defect escapes-right for C2@r1 in ready {
+  builds: "escapes-right";
+  script: """document.querySelectorAll('[data-design-subject="pointer"]')[0].style.transform='translateX(100vw)'""";
+}
+
+@defect before-reading for C2@r1 in ready {
+  builds: "before-reading";
+  script: """document.querySelectorAll('[data-design-subject="pointer"]')[0].style.order='-1'""";
+}
+
+@defect different-level for C2@r1 in ready {
+  builds: "different-level";
+  script: """document.querySelectorAll('[data-design-subject="pointer"]')[0].style.transform='translateY(1px)'""";
+}
+
+@defect oval for C3@r1 in ready {
+  builds: "oval";
+  script: """document.querySelectorAll('[data-design-subject="pointer"]')[0].style.width='13px'""";
+}
+
+@defect short for C3@r1 in ready {
+  builds: "short";
+  script: """document.querySelectorAll('[data-design-subject="pointer"]')[0].style.height='11px'""";
+}
+
+@defect detached for C3@r1 in ready {
+  builds: "detached";
+  script: """document.querySelectorAll('[data-design-subject="legend"]')[0].style.marginTop='15px'""";
+}
+
+@defect indent for C3@r1 in ready {
+  builds: "indent";
+  script: """document.querySelectorAll('[data-design-subject="legend"]')[0].style.marginLeft='2px'""";
+}
+
+@defect inset for C3@r1 in ready {
+  builds: "inset";
+  script: """document.querySelectorAll('[data-design-subject="legend"]')[0].style.marginRight='2px'""";
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1",
+  "profile_id": "sample",
+  "profile_version": "1",
+  "source": {
+    "document_id": "Caliper sample",
+    "document_revision": "1"
+  },
+  "roles": {
+    "control-mono": {
+      "value": {
+        "font_size_px": 12,
+        "font_weight": 400
+      },
+      "source": {
+        "kind": "design-system",
+        "document_id": "Caliper sample",
+        "document_revision": "1",
+        "section": "control-mono",
+        "content_hash": "dbe025ad496514385d9dba67a0dbef482b817d1be4689802744703f04a6a1daf"
+      }
+    },
+    "answer": {
+      "value": {
+        "font_size_px": 19
+      },
+      "source": {
+        "kind": "design-system",
+        "document_id": "Caliper sample",
+        "document_revision": "1",
+        "section": "answer",
+        "content_hash": "60495f03355b3f17983c251fe9f54d727e57e31eec260442a46e8ffba8f29da1"
+      }
+    },
+    "control-height-xs": {
+      "value": 24,
+      "unit": "css-px",
+      "source": {
+        "kind": "design-system",
+        "document_id": "Caliper sample",
+        "document_revision": "1",
+        "section": "control-height-xs",
+        "content_hash": "1196bcbd22fba54f870a9915ce859082a7d352ceca4293b2f2dd17a5508a30a7"
+      }
+    },
+    "touch-target-min-mobile": {
+      "value": 44,
+      "unit": "css-px",
+      "source": {
+        "kind": "design-system",
+        "document_id": "Caliper sample",
+        "document_revision": "1",
+        "section": "touch-target-min-mobile",
+        "content_hash": "14c1d39efe417ff307e4c47a8ef86b5f8878e8a593e4ed0810cb4f64cf033f85"
+      }
+    },
+    "breakpoint-mobile-max": {
+      "value": 768,
+      "unit": "css-px",
+      "source": {
+        "kind": "design-system",
+        "document_id": "Caliper sample",
+        "document_revision": "1",
+        "section": "breakpoint-mobile-max",
+        "content_hash": "5d84cf5b9f51e9c7ff9c3052ed10059ee1dd40684ee256bc1a76a7d34f8da8c9"
+      }
+    },
+    "overline": {
+      "value": {
+        "font_size_px": 14,
+        "font_weight": 600,
+        "text_transform": "uppercase",
+        "letter_spacing_em": 0.06
+      },
+      "source": {
+        "kind": "design-system",
+        "document_id": "Caliper sample",
+        "document_revision": "1",
+        "section": "overline",
+        "content_hash": "62093c6770e8c45f278d0c6556420ab84154eb42457fd7afb6e22cc4940ee782"
+      }
+    },
+    "ink": {
+      "value": {
+        "color_srgb": "#16324f"
+      },
+      "source": {
+        "kind": "design-system",
+        "document_id": "Caliper sample",
+        "document_revision": "1",
+        "section": "ink",
+        "content_hash": "635eee1f6fcf61b4db26229171363ec448588b753bcacee3797954b1685c78a6"
+      }
+    },
+    "ink-muted-strong": {
+      "value": {
+        "color_srgb": "#405875"
+      },
+      "source": {
+        "kind": "design-system",
+        "document_id": "Caliper sample",
+        "document_revision": "1",
+        "section": "ink-muted-strong",
+        "content_hash": "7dd878a389d5b0bf49bcc4599eeff2b6fe29ebd02ebe0c7975490ca0c50b855e"
+      }
+    }
+  },
+  "transcriptions": []
+}

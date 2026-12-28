@@ -1,0 +1,46 @@
+@dvl 2;
+@defects for study-pantry;
+@defect too-tall for C1@r1 in ready {
+  builds: "too-tall";
+  script: """document.querySelectorAll('[data-design-subject="basket"]')[0].style.height='145px'""";
+}
+
+@defect trapped for C1@r1 in ready {
+  builds: "trapped";
+  script: """document.querySelectorAll('[data-design-subject="basket"]')[0].style.overflowY='hidden'""";
+}
+
+@defect wide-row for C1@r1 in ready {
+  builds: "wide-row";
+  script: """document.querySelectorAll('[data-design-subject="product"]')[2].style.width='120vw'""";
+}
+
+@defect fifth-row for C2@r1 in ready {
+  builds: "fifth-row";
+  script: """document.querySelectorAll('[data-design-subject="basket"]')[0].append(document.querySelectorAll('[data-design-subject="product"]')[0].cloneNode(false))""";
+}
+
+@defect missing-button for C2@r1 in ready {
+  builds: "missing-button";
+  script: """document.querySelectorAll('[data-design-subject="increase"]')[2].remove()""";
+}
+
+@defect short-last for C2@r1 in ready {
+  builds: "short-last";
+  script: """document.querySelectorAll('[data-design-subject="product"]')[3].style.height='55px'""";
+}
+
+@defect thin-middle for C3@r1 in ready {
+  builds: "thin-middle";
+  script: """document.querySelectorAll('[data-design-subject="increase"]')[1].style.width='43px'""";
+}
+
+@defect flat-last for C3@r1 in ready {
+  builds: "flat-last";
+  script: """document.querySelectorAll('[data-design-subject="increase"]')[3].style.height='43px'""";
+}
+
+@defect small-third for C3@r1 in ready {
+  builds: "small-third";
+  script: """document.querySelectorAll('[data-design-subject="increase"]')[2].style.fontSize='15px'""";
+}

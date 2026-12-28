@@ -1,0 +1,54 @@
+// Parcel pickup. Readers need the pickup code, locker and expiry in the same order they are displayed.
+@dvl 2;
+@contract study-parcel 1 {
+  source: DSB-9100 r1;
+  revision: r1;
+  profile: sample 1;
+  widths: 375 767 768 1280;
+  text-sizes: 16;
+  evidence: fixture-based;
+  consumer: calibration;
+}
+@matrix { viewports: 375x812 767x812 768x720 1280x720; }
+
+@binding study-parcel-binding for calibration {
+  inventory: main;
+  readiness: app-ack-stable:v1 5000ms;
+}
+@attributes { hook: data-design-subject; }
+@bind {
+  shell: main;
+  page: html;
+  receipt: @hook(receipt);
+  code: @hook(code);
+  locker: @hook(locker);
+  expiry: @hook(expiry);
+  warning: @hook(warning);
+}
+@scene ready { navigate: parcel; confirm: shell count 1; }
+
+// C1 [browser] The receipt contains code, locker, expiry in that DOM content order. Their exact displayed texts are “F7K9”, “Locker 42”, “Until noon”.
+@cite C1 {
+  @state ready {
+    receipt { contents: sequence("F7K9", "Locker 42", "Until noon"); }
+    code { text: "F7K9"; }
+    locker { text: "Locker 42"; }
+    expiry { text: "Until noon"; }
+  }
+}
+
+// C2 [measure] Visually, locker starts 12px below code and expiry starts 12px below locker. Both labels share the code’s left edge to within 0.5px.
+@cite C2 {
+  @state ready {
+    locker { gap-above: 12px from code; align-left: code ± 0.5px; }
+    expiry { gap-above: 12px from locker; align-left: code ± 0.5px; }
+  }
+}
+
+// C3 [measure] No warning node is mounted, including hidden nodes. There must be no horizontal page overflow.
+@cite C3 {
+  @state ready {
+    warning { count: 0; }
+    page { overflow-x: 0px; }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "contract.dvl",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9100:C1",
+      "source_revision": "r1",
+      "complete_meaning": "C1 [browser] Exactly one sailing time and one pier label display “08:15” and “North pier” respectively.",
+      "verifier_kinds": [
+        "browser"
+      ],
+      "applicability": {
+        "surface": "ferry",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C1 [browser] Exactly one sailing time and one pier label display “08:15” and “North pier” respectively."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C2",
+      "source_revision": "r1",
+      "complete_meaning": "C2 [measure] On phones the pier sits exactly 8px below the time with their left edges aligned within 0.5px. On desktop their vertical centers match within 0.5px and the pier starts 16px to the right of the time.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "ferry",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C2 [measure] On phones the pier sits exactly 8px below the time with their left edges aligned within 0.5px. On desktop their vertical centers match within 0.5px and the pier starts 16px to the right of the time."
+    },
+    {
+      "source_obligation_id": "DSB-9100:C3",
+      "source_revision": "r1",
+      "complete_meaning": "C3 [measure] Barcode starts 20px below the ticket, is at least 48px tall and shares both horizontal edges with the shell to within 0.5px.",
+      "verifier_kinds": [
+        "measure"
+      ],
+      "applicability": {
+        "surface": "ferry",
+        "state": "ready",
+        "where": "all",
+        "width": "independent",
+        "text_size": "independent",
+        "consumer": "calibration"
+      },
+      "reading": "C3 [measure] Barcode starts 20px below the ticket, is at least 48px tall and shares both horizontal edges with the shell to within 0.5px."
+    }
+  ]
+}

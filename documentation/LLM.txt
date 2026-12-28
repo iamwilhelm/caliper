@@ -1,0 +1,337 @@
+CALIPER — AUTHORING REFERENCE FOR AGENTS
+================================================
+Private beta: run bun run caliper from the project root. Resolve package documentation and calibration paths under node_modules/caliper/. Keep your own checks in the project.
+In the source workspace, run bun src/cli/main.ts from the package root instead.
+For the full guide read documentation/dvl.md. The operator reference is documentation/contract.md.
+START HERE — capture intent before you write the checks
+
+You own the bookkeeping. Never ask the user to write a design document, invent IDs or select verifier kinds. Read the task and existing decisions first. Ask only about unresolved choices that change acceptance. Never treat today's DOM as evidence of what the user wants. Never infer the required promises from your tests or the implementation.
+
+Reuse an existing requirements list and contract if they already cover the change. Otherwise choose one source for each independent case. Run caliper (or bun run caliper) capture with --out requirements.json.
+- Formal brief: capture --brief brief.md --out requirements.json. Supply an independently approved --sha256 when available. Keep all readings, wrong builds and reviewer questions. A simple local Markdown checklist with one "- " bullet per promise also works.
+- Request, ticket or conversation: capture --request "Keep the entire total visible." --ref "Checkout ticket" --state checkout --viewport desktop --out requirements.json. Quote the approved commitments verbatim, one per line. Exclude private context.
+- Existing UI: inspect the unaffected build, propose specific invariants and obtain confirmation before recording them. Use capture --preserve "Keep the total visible." --confirmed-by "Owner approval in ticket 26" --state checkout --viewport desktop --out requirements.json. Do not manufacture approval.
+
+For simple cases scope defaults to the state named default, both viewport classes, measure, and consumer local. Set --state (one name or a comma-separated list), --viewport, --surface, --consumer and --verify to match the request. Use --verify browser for an interaction or measure,rendered for a measurement and visual review. For mixed scope use separate cases or a structured brief. Confirm the list covers every promise. Don't silently drop unsupported checks.
+
+Caliper writes the requirements and prints the exact DVL header. Put that header at the top of the entry file. Cite each listed ID in the design module (e.g. @cite C1). The default literals 1 profile needs no external profile file. Use --profile with a matching header for named design values. Commit the requirements alongside the DVL. If intent changes, capture to a fresh path, review the diff and update the pins and affected checks together. Re-run the same checks for every implementation change.
+
+Use documentation/dvl.md and documentation/examples/provider/design.dvl before designing. Author a semantic module first. In the example, choosing Custom must leave both buttons in place on desktop (C33).
+
+```dvl
+@subjects add-button, cancel-button;
+@desktop {
+  @cite C33 {
+    @from provider-menu after choose-custom {
+      add-button, cancel-button { x: unchanged ± 0.5px; y: unchanged ± 0.5px; }
+    }
+  }
+}
+```
+
+Use bun run caliper lint --contract design.dvl to check the module before binding. Pass --profile for roles. Fix all diagnostics and compare the inferred subjects, states and actions against the brief. Import design.dvl from the implementing case. Preserve its checks and supply selectors and actions there.
+
+Generate the missing DVL fragment with bun run caliper scaffold --contract design.dvl [--entry contract.dvl]. Replace all placeholders. Check missing_routes and compare boundary_probes with the approved brief. Pin each approved movement limit in its own defect. Never regenerate reviewed limits automatically.
+Use focus --rule ID with normal run inputs and reviewed --edits for feedback on one rule and related defects. The preview is in memory and cannot close a requirement.
+
+Read documentation/examples/provider/contract.dvl and calibration/inputs/controls.dvl for full cases. Supply --contract with the DVL entry and pass the requirements with --obligations. Omit --profile only with literals 1. Run check on the exact matrix with any required --edits before opening a browser. Use inspect --rule ID for a preview. Only a full run provides evidence.
+
+The approved intent defines the promises. The verifier reports each required combination of promise, evidence kind, state and layout. Supply a check for each mechanical requirement. Keep unverified rows visible and preserve the original meaning of a failing claim.
+
+--------------------------------------------------------------------------------------------------
+0. MENTAL MODEL (read once)
+--------------------------------------------------------------------------------------------------
+- PROMISE  = one approved commitment with a source ID, such as intent:C1 or DSB-NNNN:Cn. Lives in the OBLIGATION LIST with its verbatim wording and the KINDS of evidence that can prove it.
+- KINDS    = measure (engine decides: geometry/computed style) · browser (presence, behavior and transitions) · rendered (design-review skill decides from screenshots) · perceptual (blinded reviewer packet).
+- ROWS     = required combinations of obligation, kind, state and layout. Malformed source can block a run before any rows exist. Invalid edits can block after the clean page has produced rows.
+- CONTRACT = what must be true. A scoped CSS selector creates a binding subject automatically. Use named subjects for setup, actions and typed edits.
+- PROFILE  = the design system's approved values by role name, with provenance. No observed values.
+- BINDING  = WHERE subjects are on this page (locators), how to reach/confirm STATES, which ACTIONS exist. No expectations, comparisons, callbacks.
+- Keep approved values in profiles and assertions in DVL. A design-system change requires a new profile version and an updated DVL pin.
+- Geometry uses rendered CSS pixels after transforms. Computed styles use normalized properties.
+- Missing observations are unverified. To assert absence use menu { count: 0; } or menu { count: 0 -> 0; } across an action. A measured zero is evidence.
+- Readiness checks the page before measurement. Never retry until a rule passes.
+
+--------------------------------------------------------------------------------------------------
+1. OBLIGATION LIST — requirements.json (created by capture or supplied by the project)
+--------------------------------------------------------------------------------------------------
+Never derive the list from rules. Review any amendments, split ownership and limitations separately.
+See documentation/obligations.md for supported syntax, example and routing.
+
+{ "schema_version": "1",
+  "ledger_ref": "<path or doc ref of the frozen register / approved checklist>",
+  "obligations": [ {
+    "source_obligation_id": "DSB-9201:C-legacy-3",          // required; unique; what every rule cites
+    "source_revision": "pages-v1", // required; DSB revision the wording was frozen from
+    "complete_meaning": "<the promise in the SOURCE'S OWN WORDS, complete>", // required; never a paraphrase
+    "reading": "<the clause exactly as the brief writes it>",  // optional; the ONLY text a text form's { quote } is checked against; complete_meaning is never searched
+    "wrong_builds": ["<approved failure from the frozen brief>"], // generated separately from reading, never from annotations
+    "reviewer_only": "<the clause's Reviewer-only: text exactly as the brief writes it, without its argument>",  // optional; the reviewer packet asks only this, and names reading as measured by the rules; absent = the whole claim is asked
+    "applicability": { "surface": "page-indicator", "state": "mobile-rest", "viewport": "mobile"|"desktop"|"both"|"any", "consumer": "storefront" }, // all required
+    "verifier_kinds": ["measure","browser","rendered"],       // required, ≥1, from {measure, browser, rendered, perceptual}
+    "not_applicable": { "authority": "<who approved>", "rationale": "<why>" },          // optional; transported as status not-applicable; never a pass
+    "unsupported_by_engine": { "limitation": "<text>", "supporting_evidence": ["<path>", …] }, // optional; each measure/browser kind with NO rule → row = unverified: capability-unsupported, never pass; the leaf closes that row when obligation_tests maps the obligation to a named supporting test that passed; a kind with rules is judged and stays required
+    "metadata_origin": "<free text: how this entry was derived>"                          // optional
+  } ] }
+
+RULES
+- One promise → one entry. Do not merge promises; a law may cite several clauses (ADR-0094:D37), and each keeps its own entry.
+- List EVERY kind that could prove it; an omitted kind is an omitted row and nothing downstream asks for it.
+- state must be a binding-declared state if any measure rule is to run; otherwise the rows are state-unreachable (correct, not a bug).
+- consumer must equal the binding's consumer_id and every serving rule's applicability.consumer.
+- Offline check, compile and explain require listed clause IDs, frozen revisions and requested evidence kinds. A run reports unlisted clauses and unrequested evidence kinds without creating rows. A stale citation preserves the measurements and authored revision, reports stale-citation and prevents exit zero.
+- NEVER edit an entry to make a run pass. Scope out only with not_applicable + real authority.
+- Archived ledgers can supply Wrong builds in the original reading. Inspect example_diagnostics for malformed lists. A referenced problem blocks the edit.
+- Write reading for every clause a text form quotes. Copy it from the brief, never from the page or the rule. A quote of a reading = text between a matching pair of "…", “…” or `…` on one line; a { quote } loads only when it equals (normalized) one WHOLE quote of a cited clause's reading; no reading = no quotes.
+- Write reviewer_only for every clause whose brief marks a Reviewer-only: part, copied from the brief without its argument. Its rendered/perceptual packet then asks only that part; the reading is named as measured by rules, not judged.
+- Keep the approved requirements alongside the DVL entry and review changes to them independently.
+
+OUTCOME MATRIX — a feature that promises normal + designed-failure + invalid-input outcomes gets one entry PER CLASS in this same list, each citing its OWN promise id (distinct ids; rules are selected by id), each with an optional `outcome` block:
+  { "outcome_class": "healthy"|"induced-fault"|"invalid-input", "expected_outcome": { "state": "<binding state>", "faces": { "rendered": "<subject>", "error": "<subject>", "diagnostic": "<subject>" } },
+    "closing_asset": { "asset_id": "<observed_assets id>", "expected_sha256": "<served bytes sha256>" },           // healthy: required; the row closes ONLY when that asset was delivered 200 with that hash AND a Worker started from it (fetched bytes alone: closing-evidence-missing); for a boundary "module-script" asset: a resource_type "script" record of that hash with module_evaluated true (JS coverage saw it run; a modulepreload alone does not) AND faces.rendered drew (drawn_marks ≥ 1 per element) AND some rule of the obligation lists faces.rendered
+    "supporting_evidence": [ { "family": "injected-result"|"fake-worker"|"source-compile"|"build-completion"|"asset-url-assertion", "ref": "…" } ],  // recorded on the row with can_close:false; never closes
+    "fault_trigger_ref": "<binding fault_triggers id>", "healthy_control_ref": "<healthy entry id>",               // induced-fault: both required
+    "invalid_fixture_ref": { "fixture_id": "…", "fixture_hash": "<sha256>" } }                                   // invalid-input: required; NO faces; "expected_outcome": { "state", "absent": ["<widget subject>", …] } names what must resolve 0, and a rule must declare EACH absent
+  The class is declared, never inferred, and applicability.state must equal expected_outcome.state (rules of the entry must address that state too). Terminations: healthy + declared error face observed → FAIL failure_tag ambient (diagnostic captured); healthy with neither face (blank/pending) → FAIL rule-violation; healthy under a fault-carrying state → unverified contaminated-state; healthy rendered but asset missing/wrong hash → unverified closing-evidence-missing; induced-fault without an APPLIED trigger record for its state → unverified trigger-unrecorded; trigger applied but rendered → FAIL trigger-ineffective. A fault-row pass never closes a healthy row. Malformed matrix → prepareRun blocks (obligations-invalid).
+
+KIND SELECTION
+- measure: sizes, alignment, containment, order, span, stability across a transition, named-region text, computed type/color at a confirmed state+viewport.
+- browser covers presence, activation, focus changes and other observable action results. For behavior outside the operators, such as memory across sessions, document unsupported_by_engine and cite a supporting test.
+- rendered: placement/hierarchy/"reads as" → routed to independent visual review.
+- perceptual: "reader sees the relationship" → blinded packet; reviewer-unavailable until a reviewer answers.
+
+--------------------------------------------------------------------------------------------------
+2. PROFILE — <project>/design-contracts/profile/<system>-profile.json  (approved values, once, with provenance)
+--------------------------------------------------------------------------------------------------
+{ "schema_version": "1", "profile_id": "storefront", "profile_version": "1",
+  "source": { "document_id": "Storefront design system", "document_revision": "<rev>" },
+  "roles": {
+    "<role-name>": { "value": <number | style-bag | color-bag>, "unit": "css-px" (numbers only),
+                     "source": { "kind": "design-system"|"design-brief", "document_id": "…", "document_revision": "…", "section": "<section name>", "content_hash": "<sha256 hex>" } } },
+  "transcriptions": [ { "document_id": "…", "document_revision": "…", "transcribed_on": "YYYY-MM-DD", "by": "<who>" } ] }
+
+VALUE SHAPES → WHERE USABLE
+- Numeric role with unit css-px    → one control height >= $touch-target-min-mobile
+- Style role with type properties → one title matches $overline
+- Color role with color_srgb      → one title color: $ink
+Check the supported normalized properties in documentation/contract.md under computed-style.
+
+RULES
+- source.kind is ONLY design-system or design-brief. There is no "observed"/"implementation" kind on purpose: a value copied from main.css or from the rendered page is unrepresentable (AC4).
+- Transcribe exactly the keys the design system states. Do not add keys the app happens to render.
+- A value the design system never wrote down is NOT a role; put that literal in the contract rule with the approved commitment as source.
+- One place, one number: if you are typing 44 into a contract, reference the role instead.
+- Bump profile_version on any value change. Update the profile ID VERSION header in each DVL file that adopts it. A stale pin blocks compilation (exit 2).
+- content_hash is provenance (sha256 of the transcribed source text); the engine does not re-fetch documents.
+
+Read the supplied profile for exact role names and values. The controls example uses calibration/profile/frozen-profile-v1.json.
+
+--------------------------------------------------------------------------------------------------
+3. CONTRACT — <project>/design-contracts/<dsb>/contract.dvl
+--------------------------------------------------------------------------------------------------
+Begin the entry with @dvl 2; and one @contract. A designer-only module can omit these. The example below checks label typography, mobile target size, the gap inside each row and an action that must leave the menu closed. Replace C1 through C4 with the brief's corresponding promises.
+
+```dvl
+@dvl 2;
+@contract toolbar 1 {
+  source: Toolbar r1;
+  profile: studio 3;
+  consumer: editor;
+}
+@style caption { font-size: 13px; font-weight: 500; }
+
+@state ready, saving {
+  @cite C1 { every label { matches: caption; } }
+  @mobile {
+    @cite C2 { every clear { height: >= $touch-target-min-mobile; visible: true; } }
+  }
+  @within row 2 {
+    @cite C3 { size { below: name 4px; align-left: name; } }
+  }
+}
+@from ready after tab {
+  @cite C4 { menu { count: 0 -> 0; } }
+}
+```
+
+- A declaration is property: value; inside a block. A comma applies the same declarations to each subject. All constraints must hold. Composition uses use: STYLE; within @style. Duplicating a property in a composition is an error.
+- Omit @subjects to infer names. List subjects to catch misspellings. Use every NAME for one or more matches, and @within NAME COUNT for comparisons within each repeated row. Use @css for direct selectors only when the DOM is known. See documentation/dvl.md#group-checks-by-selector.
+- Distinguish height: <= 288px; (rendered box) from max-height: 288px; (computed CSS cap). Use below: title 8px; for a minimum gap, gap-above: 8px from title; for an exact one. Use border-radius: 4px; for all corners and border-radius-max: 4px; for the largest corner.
+- Count and absence include hidden nodes. Check visible: true; on the exact element. Use contents: sequence("A", "·", "B"); for the whole visible DOM text, with each separator required and whitespace between fragments optional. A text: "…"; check may include hidden descendants.
+- actionable: true; requires visibility, an enabled control and pointer access at its center in this capture. Use an action and destination checks to verify effects.
+- Use the frozen revision from the obligation list. @cite C1,C2@r2 keeps independent coverage for each promise. If only one mechanical evidence kind is common, it is inferred. Use @measure or @browser to select a route. One assertion never proves two routes.
+- The compiler generates an ID per expectation. Run explain for IDs, shared reads, assertions and batches. To keep an ID stable across edits, use one assertion in @rule ID CLAUSES inside a state or transition. Use @each to expand per state and @checks with @use for repeated groups. See documentation/dvl.md#write-a-check-once.
+- @accessibility requires exactly the listed nodes in order at each declared level. Add match: subset; to allow extra siblings. Omitted children stay unconstrained. Use count: 1; when a duplicate DOM match must fail.
+- A single border-color constrains all four edges. A solid background also requires background-image: none. Use background-color to leave image layers unconstrained.
+- For a line of parts, closed text, accessibility trees and cross-state comparisons, see documentation/contract.md. Use @line, @outline, @accessibility, @region and @same-as directly. Do not embed JSON objects.
+- Run compile for a JSON inspection of the in-memory program. Only DVL is source.
+
+Write one deliberate defect per wrong build, citing the affected clause and using the reference from check → failure_examples in builds. Paste the example(...) reference without quotes. Get design-owner approval before changing intent in the brief. Use quoted text for fixtures without a list. The size promise in this example is C2.
+
+```dvl
+@defect short-control for C2 in ready {
+  builds: "The button is only 20px tall on phones.";
+  @media (max-width: 767px) { clear { height: 20px; min-height: 0; } }
+}
+```
+
+Prefer styles, text, attributes or removal on a bound subject. Reserve css: or script: for unsupported operations. Read the source first because scripts execute in the page. Use --edits @inline for run and repeat. Check and explain plan inline defects automatically. Inspect always previews the clean page.
+For larger sets use --edits defects.dvl, beginning with @dvl 2; then @defects for CONTRACT_ID; and defects with explicit revisions such as C2@r1. External edit JSON files remain available.
+
+--------------------------------------------------------------------------------------------------
+4. BINDING IN DVL
+--------------------------------------------------------------------------------------------------
+The implementing case can import shared modules with `@import "./shared.dvl";`. Duplicate names and cycles fail. Use @scene to reach a state and @state to check it. Confirm with a fact independent of the check so a defect can reach the intended measurement.
+
+```dvl
+@binding conversation for messaging {
+  inventory: main;
+  readiness: app-ack-stable:v1 8000ms;
+}
+@selectors { panel: main [role="region"]; list: :ref(panel) .messages; }
+@bind within list {
+  every row key messages id: [data-design-key];
+  send: button.send;
+}
+@scene loaded { navigate: inbox; confirm: row count 3; }
+@scene sent { confirm: row count 4; }
+@action submit { keys: Enter on send; to: sent; }
+@matrix {
+  enter: loaded;
+  transition-only: sent;
+  viewports: 375x812 1280x720;
+}
+```
+
+The default matrix visits every bound state in order at 375x812 and 1280x720. Use transition-only for after captures and enter to select or order states in a shared binding. Explicit CLI flags override one dimension at a time. A registered case may include defects: inline; in @matrix. Direct runs require --edits. Keep budgets and executable harness paths in the host.
+Review authoring_hints in check. Share source and fixture setup without losing a state, observation, confirmation or defect. Compare expanded_rules, the planned matrix and individual verdicts before and after a refactor. See documentation/binding.md for ordered setup, response timing, asset boundaries, fault triggers and framing.
+
+SUBJECTS
+- Locator = Playwright locator (CSS, :has(), :text-is(), :not(), attributes, comma lists); resolved with elementHandles() — every match, never first().
+- Prefer, in order: ARIA ([aria-label=…], [aria-current="page"]) > visible text for a PRESENT subject (button:text-is("Shop")) > structure (div:has(> …)) > a data-design-subject="<semantic-id>" attribute you add to the component when nothing stable exists (document it in the DSB) > class names (last resort; list as debt).
+- Bind state-dependent subjects by the observable that distinguishes them (dot-active: [aria-current="page"];), not by which element you expect.
+- TEXT TEST ON AN ABSENT SUBJECT = binding:text-test-on-absent (contract-scoped, exit 2, one per subject). Absent = a rule's cardinality absent, the binding's expected_cardinality absent, or a presence-transition before_count/after_count 0. Text tests: :has-text() :text() :text-is() :text-matches() · text= internal:text= internal:has-text= internal:has-not-text= internal:label= internal:attr= · xpath= or a /-segment · role=…[name=…] · [aria-label] [title] [alt] [placeholder] [value]; found anywhere (inside :has/:not/:is, either side of >>); text inside a quoted attribute value is not a test; an unterminated quote = refused. Find an absent subject by structure or an identity hook ([data-design-subject="page-indicator"] > button).
+- A PRESENT subject may still be found by visible text. Only absent subjects are checked.
+- JUDGMENT ATTRIBUTE in a subject locator or native_control_inventory.scope_locator = binding:judgment-attribute (contract-scoped, exit 2). Closed list today: data-design-overflow. Identity hooks load (data-design-subject, data-design-key, data-design-scroll, …). Measure the judgment instead (overflow_x_excess_px, scroll_position_x).
+- Conventional subjects: page (html), body.
+- expected_cardinality should agree with the rules' cardinality for that subject.
+- KEYED SCOPE. In @bind, declare the scope key with `every row key rows id: [data-design-key];`. The collector matches each data-design-key to a string field in that fixture table. Nested object paths are allowed. Records come from the fixture payload or the calibration registry. A --url run provides no records.
+- A locator may find a row by [data-design-key="<id>"], so a wrong accessible name fails only the name rule instead of leaving every rule on the row subject-missing. A row a data-change step adds after load reports key:no-record.
+
+STATES
+- A state is an observable condition. The label is never trusted: the collector snapshots under a state's name only after its confirmation holds. If it never holds → rows state-unreachable with what WAS observed.
+- Confirmations must be UNIQUE across declared states; two holding at once → state-ambiguous diagnostic, first declared wins.
+- Use app-ack-stable:v1 when the application acknowledges completed work for each generation. Use fonts-raf2-stable:v1 for ordinary pages. Both need stable geometry. See documentation/binding.md for the acknowledgement protocol and timeout behavior.
+- A harness is a PROJECT-OWNED module passed as --harness <path>: exports harness_id + apply(page, baseUrl, timeoutMs) → { ok: true, value: { path } } | { ok: false, error }; never throws. The engine checks harness_id against the binding step; missing/different → producer-unavailable. The collector never sees it.
+
+STEPS THAT ACT ON THE PAGE
+- data-change and scroll run AFTER the state's arrival (load, then arrival action) and BEFORE its confirmation, in written order.
+- data-change calls window.__designFixture.applyChange(change_id) and reads only { ok: true } | { ok: false, error }. No protocol, { ok: false }, or a throw = the step fails. The writes live in the fixture, never in the binding.
+- scroll moves the subject by (dx, dy) css px from where it is; dx absent = 0. Subject = declared, cardinality one, the document's scrolling element or an overflow auto|scroll container with room on each moved axis. Ends > 0.5 px from target (clamped) = fails. Load refuses: undeclared subject, subject not "one", dx and dy both 0.
+- A failed step = every capture of the state unverified: state-unreachable (one failure per text size, naming step + id/subject + page error); no capture or screenshot under the label; later steps do not run.
+- Load identity: performance.timeOrigin read after arrival; a capture on another load (the page reloaded itself) = state-unreachable naming the reload. Recorded as environment.load_identity (outside the snapshot id).
+- Scroll hold: before every capture the offset is set back and confirmed within 0.5 px; a capture that cannot hold fails at that width only. Recorded as environment.step_scroll_offsets (inside the id). Full-page shots re-hold after the origin reset.
+- A page holding an earlier state's steps is reloaded before the next state on its document: page_loads.step_resets. Stepped states run after their document's step-free states. A transition from a stepped state re-runs its steps after the reset.
+- Not replayed: reply streams; C25 stays a QA script.
+
+ACTIONS
+- Performed through the real input pipeline (Playwright click / keyboard). An occluded target (e.g. a "new version available" banner over the dots) fails → state-unreachable with the reason.
+- Capture = confirm from → snapshot before → action → confirm expected_after_state → snapshot after. stable-geometry rules read both.
+- The run also uses actions to REACH a requested --state from the detected state.
+
+NATIVE CONTROL INVENTORY (R21)
+- Every button / a[href] / input / select / textarea / [role=button] inside scope_locator that is not bound (and not inside a bound control) becomes an unbound-native-control:<path> row, unverified: subject-missing, "disposition required". Bind it, exclude with authority, or fix it.
+- scope resolves to ≤1 region (more = contract-invalid); 0 is allowed (surface absent in this state).
+
+BINDING CHECKLIST
+[ ] the binding covers each subject in the compiled plan, including scoped, grid and sequence subjects
+[ ] every state a rule/transition/action names is declared, with a unique confirmation
+[ ] every action targets a bound subject and names a declared expected_after_state
+[ ] locators are the most product-stable available; class-name locators listed as debt
+[ ] no absent subject (rule absent / binding absent / presence-transition 0) has a text test in its locator; present subjects may keep theirs
+[ ] no locator (scope_locator included) names data-design-overflow; identity hooks are fine
+[ ] keep checks outside the binding
+
+--------------------------------------------------------------------------------------------------
+5. RUN
+--------------------------------------------------------------------------------------------------
+bun run caliper run \
+  --contract <contract.dvl> [--profile profile.json] \
+  --obligations requirements.json \
+  ( --url http://localhost:<backend_port>/<surface> --harness <path to harness module> | --fixture <fixture id> ) \
+  --viewport 375x812 --state <declared state id> --out runs/<surface>-<viewport>[-N] [--timeout-ms 8000] \
+  [--page-load-budget-ms 500] [--edits <file>] [--approved-reference <path>]
+repeat --times 3 <same flags> compares the semantic rows across fresh runs.
+Use separate output directories when retaining results.
+
+0 all pass, 1 fail or unverified, 2 blocked, 3 producer unavailable, 5 usage, 6 over budget.
+A required app-ack-stable:v1 signal must acknowledge the current generation. Register pending
+work when scheduled. With no signal the default policy retains its 350 ms quiet window.
+The 500 ms page-load limit is separate from the collection deadline.
+
+--------------------------------------------------------------------------------------------------
+6. READ THE RESULT
+--------------------------------------------------------------------------------------------------
+Read <out>/design-verify.json. Check budget, collection_failures, reconciliation and rows.
+Every row names its obligation, applicability, verifier, artifact, evidence and disposition.
+An unverified row needs its reason addressed. A missing observation cannot pass.
+For slow-page-load, inspect page_load_timings and the named state, size, fixture and edit.
+Check edit_check for missed, broken and uncovered claims. Captures name the PNGs and their hashes.
+Use matrix.entries and healthy_not_passing to assess outcome families.
+
+DERIVED CAPTURES, COUNTS, GROUPING
+- Each state is captured at the requested viewports at 16 PLUS the union of what its instances need (listed widths for by-width, 375/1280 for by-layout/independent, listed sizes for by-size). --viewport is unioned with the derived captures, never intersected. No lists → exactly the requested viewports at 16.
+- Text size = the browser's default font size via DevTools Page.setFontSizes, no reload; rem/em/em-media-queries follow it. Each state reached at 16, captured 16 first (wide→narrow) then each other size ascending; back to 16 before the next state and each transition reset; hover re-driven after any viewport/size change. The collector confirms the size from the page (em media-query probe) → environment.text_size_px; an unconfirmed size → capability-unsupported for that size only, no capture recorded in its place.
+- A capture = (state, viewport, text size). captures[].text_size_px and collection_failures[].text_size_px (absent = 16). Screenshot: screenshot-<state>-<class>.png for one width per class at 16; -<WxH> when the state has several widths of the class; -text<n> off 16.
+- row.evidence.counts: [ { rule_id, states, widths, text_sizes, elements: { <subject>: fewest resolved across the captures read } } ] — what each rule was judged over. observed is keyed by capture when several were judged: WxH, @<n>px off 16, "<state>:" prefix when several states.
+- summary.failures_by_rule: [ { rule_id, rows: [ { source_obligation_id, verifier_kind, state, viewport } ] } ] — a law that fails 3 rows appears once with 3; a row two rules failed is under both. Absent when nothing failed. stdout prints "rule <id> failed N rows: …".
+- Reviewer rows (rendered/perceptual) key on their class's first capture; the packet also carries every other capture of the state at that class (another width or size), and readiness stales a judgment whose session never exposed one.
+
+UNVERIFIED REASON → WHAT TO DO
+subject-missing        locator resolves 0 elements, or no rule covers obligation×kind → fix locator / bind subject / write rule
+subject-ambiguous      more elements than cardinality allows → narrow locator or declare at-least-one / exactly
+state-unreachable      confirmation never held, or an action could not be performed → check confirmation, action target (occluded? renamed?), whether the page is really in that state; check for a stale-backend banner
+readiness-timeout      check pending fonts, changing geometry and the current generation acknowledgement
+viewport-mismatch      confirmed viewport ≠ rule's or obligation's class → run at the right viewport; check the state's viewport step
+capability-unsupported a required observation or operator is unavailable → inspect the reason, use the appropriate reviewer or supporting test, and preserve the required capability
+unknown-operator       bad operator id/version → fix the rule
+contract-invalid       invalid operands or a rule-scoped refusal → read the diagnostic and correct the assertion or binding
+conflicting-expectations overlapping assertions disagree → compare both citations and correct the expectations or their scopes
+stale-artifact         stale or invalidated → recapture
+producer-unavailable   nothing was observed → bring the stack up, rerun into a new dir
+trigger-unrecorded     (matrix) the fault state was observed but its declared trigger was never applied (route not invoked / no stub-hash response / no request failure) → the error face is not creditable as induced; find out what really failed
+contaminated-state     (matrix) a healthy entry's state applied a fault → fix the binding/obligation authoring; a healthy row is never closed from a fault-carrying state
+closing-evidence-missing (matrix) the figure rendered but the declared closing asset was not delivered 200 with the declared sha256 (or no served-asset observation); for a module-script asset also: not a resource_type "script" load, a load the page never evaluated (module_evaluated not true), a figure element with 0 / no drawn marks, or no rule listing faces.rendered (the diagnostic names each) → check observed_assets / expected_sha256; supporting evidence cannot close
+reviewer-unavailable   packet dispatched, no reviewer → request independent review
+
+RECONCILIATION
+Investigate reconciliation.missing and reconciliation.unlisted. An obligation without a row has no verdict. The verifier cannot infer additional obligations from a rule.
+
+--------------------------------------------------------------------------------------------------
+7. USING A RUN
+--------------------------------------------------------------------------------------------------
+Run the full matrix against the current build after the last change. Keep each run in its own directory. Read design-verify.json and inspect every failing or missing row. Repair the implementation, rebuild, then rerun. If the browser cannot load the app, report the block instead of inferring success.
+Review rendered and perceptual promises independently against fresh screenshots. Keep them unverified if the images are unavailable. A missing or unverified row cannot count as a pass.
+
+--------------------------------------------------------------------------------------------------
+8. THINGS THE ENGINE WILL NOT DO (do not try to make it)
+--------------------------------------------------------------------------------------------------
+- Judge perception or meaning ("reads as a pager", "feels intentional"). Those are rendered/perceptual rows for human reviewers.
+- Infer arbitrary temporal behavior from a screenshot. Use a confirmed transition for a before/after claim. Route unsupported behavior to a cited test.
+- Invent an expectation for a promise with no rule (row = subject-missing: no rule covers …).
+- Take a value from the page as the expected value. Expected values come from the approved intent or the profile.
+- Summarize rows into a score. If you need a verdict, count the rows and say which ones.
+- Add an operator casually: a new family needs defined semantics + a faithful control + an intended-reason violating control in the pack before registration.
+- Credit a fault without an applied trigger or an error face as healthy. Check matrix.healthy_not_passing and matrix.inconsistent in design-verify.json before crediting a fault row.
+- Infer freshness from the dependency list alone.
+
+--------------------------------------------------------------------------------------------------
+9. ADDING A FORM OR A STEP — the one extension path
+--------------------------------------------------------------------------------------------------
+- Add typed operands in src/core/dvl/operands.ts. Preserve the meaning of existing programs and check the shipped corpus.
+- Register built-in operations with their operand keys, units, capabilities, required reads, capture sides, validation and evaluator in src/core/operators/registry.ts.
+- Use RuleFormDefinition for additional checks and subject, record or fixture reads. Return typed LoadRefusal values with rule or contract scope.
+- Preserve each citation's evidence, source span and profile origins when sharing instruction results. See documentation/contract.md for the extension path.
+- Ship a faithful AND a violating control in the engine suite.
+- New setup step = a new closed SetupStepKind member + a member of the setup-step union + a case in validateBinding's exhaustive per-kind check. A free-form string step does not load.
+- Keep operator and step registration out of source files. See src/core/extension-protocol.test.ts for test-only extensions with programFor and bindingValidatorWith.

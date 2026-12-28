@@ -1,0 +1,90 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "Caliper sample / foundation-obligations.json",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9200:C2",
+      "source_revision": "sample-v1",
+      "complete_meaning": "The sample panel has exactly two separators.",
+      "applicability": {
+        "surface": "block-panel",
+        "state": "default",
+        "viewport": "both",
+        "consumer": "sample-example"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C5",
+      "source_revision": "sample-v1",
+      "complete_meaning": "The control label uses the sample control type. The answer uses the sample answer type.",
+      "applicability": {
+        "surface": "block-panel",
+        "state": "default",
+        "viewport": "both",
+        "consumer": "sample-example"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C8",
+      "source_revision": "sample-v1",
+      "complete_meaning": "At desktop width, keep the control within the compact height limit.",
+      "applicability": {
+        "surface": "controls",
+        "state": "default",
+        "viewport": "desktop",
+        "consumer": "sample-example"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C11",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Give each mobile control at least 44 CSS pixels in both dimensions.",
+      "applicability": {
+        "surface": "controls",
+        "state": "default",
+        "viewport": "mobile",
+        "consumer": "sample-example"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C18",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Show the expected answer in the answer region.",
+      "applicability": {
+        "surface": "readout",
+        "state": "default",
+        "viewport": "both",
+        "consumer": "sample-example"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C25",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Keep horizontal overflow inside the grid or sequence, never on the page.",
+      "applicability": {
+        "surface": "block-panel",
+        "state": "default",
+        "viewport": "mobile",
+        "consumer": "sample-example"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    }
+  ]
+}

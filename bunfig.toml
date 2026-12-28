@@ -1,0 +1,3 @@
+[test]
+# NOTE src/test-tmpdir.ts gives the run one temp root and removes it after the run.
+preload = ["./src/test-tmpdir.ts"]

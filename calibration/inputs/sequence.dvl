@@ -1,0 +1,31 @@
+@dvl 2;
+
+@contract calibration-sequence 1 {
+  source: DSB-9200 sample-v1;
+  profile: sample 1;
+  evidence: fixture-based;
+  consumer: calibration;
+}
+
+@sequence sequence-token-handoff C19 {
+  fixture: sequence-faithful;
+  tolerance: 0.5px;
+  actors: browser backend sync;
+  rows: sequence-row-0 sequence-row-1 sequence-row-2 sequence-row-3;
+  frame: frame-0 default;
+  frame: frame-1 advanced after advance;
+  arrow: a0 frame-0 browser backend;
+  arrow: a1 frame-1 backend sync;
+  stable: y height;
+}
+
+@binding calibration-sequence-binding {
+  inventory: main;
+  readiness: fonts-raf2-stable:v1 5000ms;
+}
+
+@import "./sequence-subjects.dvl";
+
+@scene default { confirm: sequence count 1; }
+@scene advanced { confirm: body attribute class "advanced"; }
+@action advance { click: control; to: advanced; }

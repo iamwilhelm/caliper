@@ -1,0 +1,56 @@
+// Crossing pass. The pier stays paired with the sailing time as the ticket changes shape.
+@dvl 2;
+@contract study-ferry 1 {
+  source: DSB-9100 r1;
+  revision: r1;
+  profile: sample 1;
+  widths: 375 767 768 1280;
+  text-sizes: 16;
+  evidence: fixture-based;
+  consumer: calibration;
+}
+@matrix { viewports: 375x812 767x812 768x720 1280x720; }
+
+@binding study-ferry-binding for calibration {
+  inventory: main;
+  readiness: app-ack-stable:v1 5000ms;
+}
+@attributes { hook: data-design-subject; }
+@bind {
+  shell: main;
+  page: html;
+  ticket: @hook(ticket);
+  sailing: @hook(sailing);
+  pier: @hook(pier);
+  barcode: @hook(barcode);
+}
+@scene ready { navigate: ferry; confirm: shell count 1; }
+
+// C1 [browser] Exactly one sailing time and one pier label display “08:15” and “North pier” respectively.
+@cite C1 {
+  @state ready {
+    sailing { count: 1; text: "08:15"; }
+    pier { count: 1; text: "North pier"; }
+  }
+}
+
+// C2 [measure] On phones the pier sits exactly 8px below the time with their left edges aligned within 0.5px. On desktop their vertical centers match within 0.5px and the pier starts 16px to the right of the time.
+@cite C2 {
+  @mobile {
+    @state ready {
+      pier { gap-above: 8px from sailing; align-left: sailing ± 0.5px; }
+    }
+  }
+  @desktop {
+    @state ready {
+      pier { gap-left: 16px from sailing; center-y: sailing ± 0.5px; }
+    }
+  }
+}
+
+// C3 [measure] Barcode starts 20px below the ticket, is at least 48px tall and shares both horizontal edges with the shell to within 0.5px.
+@cite C3 {
+  @state ready {
+    barcode { gap-above: 20px from ticket; height: >= 48px; align-left: shell ± 0.5px; align-right: shell ± 0.5px; }
+  }
+}

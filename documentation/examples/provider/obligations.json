@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "provider-example",
+  "obligations": [
+    {
+      "source_obligation_id": "DIALOG:C33",
+      "source_revision": "r1",
+      "complete_meaning": "Choosing Custom keeps Add and Cancel in place on desktop within 0.5 CSS pixels.",
+      "applicability": { "consumer": "example", "surface": "dialog", "state": "provider-menu", "viewport": "desktop" },
+      "verifier_kinds": ["browser"]
+    },
+    {
+      "source_obligation_id": "DIALOG:C34",
+      "source_revision": "r1",
+      "complete_meaning": "Add uses Arial first, a uniform solid border with 4px corners, pointer-events auto and no background image.",
+      "applicability": { "consumer": "example", "surface": "dialog", "state": "provider-menu", "viewport": "desktop" },
+      "verifier_kinds": ["measure"]
+    }
+  ]
+}

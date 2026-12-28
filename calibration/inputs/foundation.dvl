@@ -1,0 +1,44 @@
+@dvl 2;
+
+@contract sample-authoring-example 1 {
+  source: DSB-9200 sample-v1;
+  profile: sample 1;
+  evidence: fixture-based;
+  consumer: sample-example;
+  fixture: foundation;
+}
+
+@state default {
+  @rule panel-exactly-two-lines C2 { @range 2 panel-line { count: 2; } }
+  @rule control-type-role C5 { @appearance control-ordinary { matches: $control-mono; } }
+  @rule answer-type-role C5 { @appearance answer { matches: $answer; } }
+  @rule control-xs-height-desktop C8 [desktop] { control-ordinary { height: <= $control-height-xs; } }
+  @rule control-touch-height-mobile C11 [mobile] { control-ordinary { height: >= $touch-target-min-mobile; } }
+  @rule control-touch-width-mobile C11 [mobile] { control-ordinary { width: >= $touch-target-min-mobile; } }
+  @rule specialized-touch-height-mobile C11 [mobile] { toggle-a { height: >= $touch-target-min-mobile; } }
+  @rule answer-region-text C18 { answer { text: "The browser holds the token."; } }
+  @rule page-no-horizontal-overflow C25 [mobile] { page { overflow-x: <= 0px; } }
+}
+
+@binding sample-example-foundation {
+  inventory: @part(ordinary-controls);
+  readiness: fonts-raf2-stable:v1 8000ms;
+}
+
+@attributes {
+  part: data-subject;
+}
+
+@bind {
+  body: body;
+  page: html;
+  control-ordinary: @part(control-ordinary);
+  control-ordinary-pressed: @part(control-ordinary-pressed);
+  control-ordinary-disabled: @part(control-ordinary-disabled);
+  toggle-a: @part(toggle-a);
+  answer: @part(answer);
+  exactly 2 panel-line: @part(panel-line);
+}
+@scene default { confirm: control-ordinary count 1; }
+@scene pressed { confirm: control-ordinary attribute aria-pressed "true"; }
+@action press { click: control-ordinary; to: pressed; }

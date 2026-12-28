@@ -1,0 +1,101 @@
+@dvl 2;
+@defects for study-ballot;
+@defect punctuation for C1@r1 in ready {
+  builds: "punctuation";
+  script: """document.querySelectorAll('[data-design-subject="instruction"]')[0].textContent='Choose once per round'""";
+}
+
+@defect misnamed for C1@r1 in ready {
+  builds: "misnamed";
+  script: """document.querySelectorAll('[data-design-subject="vote"]')[0].setAttribute('aria-label','Choose')""";
+}
+
+@defect extra-pass for C1@r1 in ready {
+  builds: "extra-pass";
+  script: """document.querySelectorAll('[data-design-subject="options"]')[0].append(document.querySelectorAll('[data-design-subject="pass"]')[0].cloneNode(true))""";
+}
+
+@defect accessible-alias for C1@r1 in ready {
+  builds: "accessible-alias";
+  script: """document.querySelectorAll('[data-design-subject="pass"]')[0].setAttribute('aria-label','Skip')""";
+}
+
+@defect extra-vote for C1@r1 in ready {
+  builds: "extra-vote";
+  script: """document.querySelectorAll('[data-design-subject="options"]')[0].append(document.querySelectorAll('[data-design-subject="vote"]')[0].cloneNode(true))""";
+}
+
+@defect inverted for C1@r1 in ready {
+  builds: "inverted";
+  script: """document.querySelectorAll('[data-design-subject="options"]')[0].prepend(document.querySelectorAll('[data-design-subject="pass"]')[0])""";
+}
+
+@defect low-contrast for C2@r1 in ready {
+  builds: "low-contrast";
+  script: """document.querySelectorAll('[data-design-subject="instruction"]')[0].style.color='#aaa'""";
+}
+
+@defect small-type for C2@r1 in ready {
+  builds: "small-type";
+  script: """document.querySelectorAll('[data-design-subject="instruction"]')[0].style.fontSize='15px'""";
+}
+
+@defect vote-fill for C3@r1 in ready {
+  builds: "vote-fill";
+  script: """document.querySelectorAll('[data-design-subject="vote"]')[0].style.background='#eee'""";
+}
+
+@defect vote-edge for C3@r1 in ready {
+  builds: "vote-edge";
+  script: """document.querySelectorAll('[data-design-subject="vote"]')[0].style.borderBottomWidth='1px'""";
+}
+
+@defect vote-all for C3@r1 in ready {
+  builds: "vote-all";
+  script: """document.querySelectorAll('[data-design-subject="vote"]')[0].style.borderColor='#112233'""";
+}
+
+@defect vote-color for C3@r1 in ready {
+  builds: "vote-color";
+  script: """document.querySelectorAll('[data-design-subject="vote"]')[0].style.borderRightColor='#426485' ; document.querySelectorAll('[data-design-subject="vote"]')[0].style.borderLeftColor='#223344'""";
+}
+
+@defect pass-fill for C3@r1 in ready {
+  builds: "pass-fill";
+  script: """document.querySelectorAll('[data-design-subject="pass"]')[0].style.background='#eee'""";
+}
+
+@defect pass-edge for C3@r1 in ready {
+  builds: "pass-edge";
+  script: """document.querySelectorAll('[data-design-subject="pass"]')[0].style.borderBottomWidth='1px'""";
+}
+
+@defect pass-all for C3@r1 in ready {
+  builds: "pass-all";
+  script: """document.querySelectorAll('[data-design-subject="pass"]')[0].style.borderColor='#112233'""";
+}
+
+@defect pass-color for C3@r1 in ready {
+  builds: "pass-color";
+  script: """document.querySelectorAll('[data-design-subject="pass"]')[0].style.borderRightColor='#426485' ; document.querySelectorAll('[data-design-subject="pass"]')[0].style.borderLeftColor='#223344'""";
+}
+
+@defect vote-top for C3@r1 in ready {
+  builds: "Only the top edge has changed.";
+  css: """[data-design-subject="vote"] { border-top-color: #223344 !important }""";
+}
+
+@defect vote-right for C3@r1 in ready {
+  builds: "Only the right edge has changed.";
+  css: """[data-design-subject="vote"] { border-right-color: #223344 !important }""";
+}
+
+@defect vote-bottom for C3@r1 in ready {
+  builds: "Only the bottom edge has changed.";
+  css: """[data-design-subject="vote"] { border-bottom-color: #223344 !important }""";
+}
+
+@defect vote-gradient for C3@r1 in ready {
+  builds: "A gradient covers the transparent face.";
+  css: """[data-design-subject="vote"] { background-image: linear-gradient(red, blue) !important }""";
+}

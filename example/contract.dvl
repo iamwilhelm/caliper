@@ -1,0 +1,29 @@
+@dvl 2;
+
+@contract local 1 {
+  source: intent dc583cffbc27bb6f6d92b27da5849f3e6410453d5ee226758d9cb937a925aa25;
+  profile: literals 1;
+  consumer: local;
+}
+
+@matrix {
+  enter: ready;
+  viewports: 1280x720;
+}
+
+@binding panel {
+  inventory: body;
+  readiness: fonts-raf2-stable:v1 5000ms;
+}
+
+@bind {
+  panel: [data-subject="overflow-y-excess"];
+}
+
+@scene ready { navigate: panel; confirm: panel count 1; }
+
+@desktop {
+  @state ready {
+    @cite C1 { panel { overflow-y: <= 0px; } }
+  }
+}

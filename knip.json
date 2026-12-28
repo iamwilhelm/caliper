@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/index.ts",
+    "src/browser/index.ts",
+    "src/cli/main.ts",
+    "fixtures/index.ts",
+    "src/test-tmpdir.ts"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "fixtures/**/*.ts"
+  ],
+  "ignore": [
+    "src/core/test-support.ts",
+    "src/browser/test-deadlines.ts",
+    "src/cli/test-cli.ts",
+    "src/core/packet/packet-fixtures.ts"
+  ],
+  "ignoreExportsUsedInFile": true
+}

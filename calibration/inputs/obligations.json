@@ -1,0 +1,76 @@
+{
+  "schema_version": "1",
+  "ledger_ref": "Caliper sample / obligations.json",
+  "obligations": [
+    {
+      "source_obligation_id": "DSB-9200:C5",
+      "source_revision": "sample-v1",
+      "complete_meaning": "The control label uses the sample control type. The answer uses the sample answer type.",
+      "applicability": {
+        "surface": "controls",
+        "state": "default",
+        "viewport": "mobile",
+        "consumer": "calibration"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C11",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Give each mobile control at least 44 CSS pixels in both dimensions.",
+      "applicability": {
+        "surface": "controls",
+        "state": "default",
+        "viewport": "mobile",
+        "consumer": "calibration"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C18",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Show the expected answer in the answer region.",
+      "applicability": {
+        "surface": "readout",
+        "state": "default",
+        "viewport": "mobile",
+        "consumer": "calibration"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C19",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Keep each row at the same vertical position and height when advancing.",
+      "applicability": {
+        "surface": "sequence",
+        "state": "default",
+        "viewport": "mobile",
+        "consumer": "calibration"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    },
+    {
+      "source_obligation_id": "DSB-9200:C25",
+      "source_revision": "sample-v1",
+      "complete_meaning": "Keep horizontal overflow inside the grid or sequence, never on the page.",
+      "applicability": {
+        "surface": "block",
+        "state": "default",
+        "viewport": "mobile",
+        "consumer": "calibration"
+      },
+      "verifier_kinds": [
+        "measure"
+      ]
+    }
+  ]
+}

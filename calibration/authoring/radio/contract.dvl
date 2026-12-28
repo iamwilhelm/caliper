@@ -1,0 +1,51 @@
+// Live radio. Starting playback must never move or resize the transport controls.
+@dvl 2;
+@contract study-radio 1 {
+  source: DSB-9100 r1;
+  revision: r1;
+  profile: sample 1;
+  widths: 375 767 768 1280;
+  text-sizes: 16;
+  evidence: fixture-based;
+  consumer: calibration;
+}
+@matrix { viewports: 375x812 767x812 768x720 1280x720; }
+
+@binding study-radio-binding for calibration {
+  inventory: main;
+  readiness: app-ack-stable:v1 5000ms;
+}
+@attributes { hook: data-design-subject; }
+@bind {
+  shell: main;
+  page: html;
+  toggle: @hook(toggle);
+  volume: @hook(volume);
+  station: @hook(station);
+}
+@scene ready { navigate: radio; confirm: shell count 1; }
+@scene playing { confirm: shell attribute data-mode "on"; }
+@action start { click: toggle; to: playing; }
+
+// C1 [browser] Before playback the station displays “Harbor FM” and the play control displays “Play”.
+@cite C1 {
+  @state ready {
+    station { text: "Harbor FM"; }
+    toggle { text: "Play"; }
+  }
+}
+
+// C2 [measure] Initially both controls are at least 44px tall and the gap from the play button’s right edge to the volume button’s left is exactly 8px.
+@cite C2 {
+  @state ready {
+    toggle, volume { height: >= 44px; }
+    volume { gap-left: 8px from toggle; }
+  }
+}
+
+// C3 [measure] Across the start action both buttons keep their x and y positions and widths, independently to within 0.5px.
+@cite C3 {
+  @from ready after start {
+    toggle, volume { x: unchanged ± 0.5px; y: unchanged ± 0.5px; width: unchanged ± 0.5px; }
+  }
+}
