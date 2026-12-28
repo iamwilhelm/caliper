@@ -2,9 +2,34 @@
 
 Caliper lets coding agents verify the rendered UI in Chromium. Start with a brief, a request, or an existing behavior the owner wants to preserve. The agent records the approved intent separately from the test.
 
-## From a source checkout
+## Install in your project
 
-Install Bun and run these commands at the root of a Git clone. Evidence tests require a commit for freshness checks.
+Install [Bun](https://bun.sh/) and run these commands from the root of the project you want to check.
+
+```sh
+bun add -d iamwilhelm/caliper
+bun run caliper setup
+bun run caliper init
+```
+
+Bun installs Caliper from GitHub as a development dependency. Commit `package.json` and `bun.lock` so teammates get the same revision.
+
+- `setup` downloads the Chromium version Playwright needs and checks that it launches. On Linux, install any system libraries Playwright reports missing.
+- `init` adds the [agent skill](skills/caliper/SKILL.md) at `.agents/skills/caliper/SKILL.md` and a small example in `caliper/example/`. It leaves existing project instructions alone and stops if a file conflicts.
+
+## Give Caliper to your coding agent
+
+Start a fresh agent session in the same project and paste this prompt.
+
+> Read `.agents/skills/caliper/SKILL.md`. Run both first-run examples, even if the first command fails. Tell me how much the broken panel overflows and whether the repaired panel passes.
+
+The broken example should report **50 px of overflow** and exit with code 1. The repaired example should pass with exit code 0. These examples verify the installation. For a real check, replace the requirement in this prompt with one from your project.
+
+> Use Caliper to verify that the checkout total stays visible at 375 px and 1280 px wide. Run the check against my app and show me the measurements and report path.
+
+## Work on Caliper itself
+
+Run these commands at the root of a Git clone of Caliper. Evidence tests require a commit for freshness checks.
 
 ```sh
 bun install
@@ -13,29 +38,9 @@ bun src/cli/main.ts --help
 bun test --timeout 30000
 ```
 
-To use Caliper in another project, run `bun run pack:beta --destination /tmp` here and follow the archive instructions below. The package version determines the filename.
+To build a local archive, run `bun run pack:beta --destination /tmp`. This command does not publish anything.
 
-## Private beta
-
-Install Bun (tested with 1.4.5) and obtain the private tarball from the maintainer. From your project root, run
-
-```sh
-bun add --dev ./caliper-0.1.0.tgz
-bun run caliper setup
-bun run caliper init
-```
-
-Keep the archive available at the same relative path for future installs. Store it privately, outside public version control. To upgrade, add the new versioned archive and repeat setup and init. Use the updated lockfile for subsequent frozen installs.
-
-Setup downloads the headless Chromium shell matched to Caliper’s Playwright and verifies it launches. On Linux, install any system libraries Playwright reports missing. Init adds a project skill and a small example. It skips identical files and stops on conflicts. Compare edited files with their package originals before moving them aside and retrying. It leaves existing project instructions alone.
-
-Start a fresh agent session and ask it to use Caliper. If the agent does not discover project skills, give it this prompt.
-
-> Read .agents/skills/caliper/SKILL.md and run both example checks. Show me the measurement that fails, then check the repaired fixture.
-
-Use `bun run caliper` in your project wherever the source examples below use `bun src/cli/main.ts`. Package paths such as `documentation/` live under `node_modules/caliper/`.
-
-**Maintainers** can run `bun run pack:beta --destination /tmp` from a clean Caliper package directory. Inspect the archive before sharing. It includes TypeScript source, bundled fixtures and guides. Never reuse a version for different contents. This command does not publish.
+The examples below use the source checkout. In a project with Caliper installed, use `bun run caliper` in place of `bun src/cli/main.ts` and look for bundled files under `node_modules/caliper/`.
 
 ## Capture a request
 
